@@ -376,7 +376,8 @@ function exportarReceitasCSV() {
 }
 
 function exportarDespesasCSV() {
-  baixarCSV(`despesas-${MESES[mesSel].toLowerCase()}-${anoSel}.csv`,
+  const grade = document.getElementById('fil-desp-visao').value === 'grade';
+  baixarCSV(grade ? `despesas-${anoSel}.csv` : `despesas-${MESES[mesSel].toLowerCase()}-${anoSel}.csv`,
     ['Data', 'Categoria', 'Descrição', 'Fornecedor', 'Valor', 'Status'],
     linhasDespesasCSV.map(d => [d.data, d.categoria, d.descricao, d.fornecedor, numCSV(d.valor), d.status]));
 }
@@ -416,9 +417,63 @@ function renderDespesas() {
   set('kpi-desp-count', rows.length);
   set('kpi-desp-count-sub', 'filtrados');
 
-  linhasDespesasCSV = rows;
-
+  const visao = document.getElementById('fil-desp-visao').value;
   const tb = document.getElementById('tbody-despesas');
+  const thead = document.getElementById('thead-despesas');
+  const tfoot = document.getElementById('tfoot-despesas');
+  const tabela = tb.closest('table');
+  tabela.classList.toggle('rec-grid', visao === 'grade');
+  tabela.classList.toggle('desp-grid', visao === 'grade');
+
+  // Todos os meses → grade Categoria × Mês (como em Receitas)
+  if (visao === 'grade') {
+    const doAno = dadosDespesas.filter(d => {
+      if (!d.dataParts || d.dataParts.length < 3 || parseInt(d.dataParts[2]) !== anoSel) return false;
+      if (filCat && d.categoria !== filCat) return false;
+      if (filStatus && d.status !== filStatus) return false;
+      return true;
+    });
+    linhasDespesasCSV = doAno;
+    set('kpi-desp-count', doAno.length);
+    set('kpi-desp-count-sub', `filtrados em ${anoSel}`);
+    thead.innerHTML = `<tr><th class="rg-un">Categoria</th>${MESES.map((m, i) =>
+      `<th class="rg-c${i === mesSel ? ' rg-atual' : ''}">${m}</th>`).join('')}<th class="rg-tot">Total</th></tr>`;
+    if (doAno.length === 0) {
+      tb.innerHTML = `<tr class="empty-row"><td colspan="14">Nenhuma despesa encontrada</td></tr>`;
+      tfoot.innerHTML = '';
+      return;
+    }
+    // Agrupa: categoria → 12 meses, cada um com a soma e a lista de lançamentos
+    const grupos = {};
+    doAno.forEach(d => {
+      const g = grupos[d.categoria] || (grupos[d.categoria] = MESES.map(() => ({ v: 0, itens: [] })));
+      const mi = parseInt(d.dataParts[1]) - 1;
+      if (mi < 0 || mi > 11) return;
+      g[mi].v += d.valor;
+      g[mi].itens.push(d);
+    });
+    const cats = Object.keys(grupos).sort((a, b) =>
+      grupos[b].reduce((s, c) => s + c.v, 0) - grupos[a].reduce((s, c) => s + c.v, 0));
+    tb.innerHTML = cats.map(cat => {
+      const cels = grupos[cat].map((c, mi) => {
+        const atual = mi === mesSel ? ' rg-atual' : '';
+        if (!c.itens.length) return `<td class="rg-c${atual}"></td>`;
+        const aPagar = c.itens.some(d => d.status !== 'Pago');
+        const dica = c.itens.map(d => `${d.data} · ${moeda(d.valor)} · ${d.descricao}${d.status !== 'Pago' ? ' (a pagar)' : ''}`).join('\n');
+        return `<td class="rg-c ${aPagar ? 'rg-apagar' : 'rg-desp'}${atual}" title="${escHtml(dica)}">${moeda(c.v)}</td>`;
+      }).join('');
+      const tot = grupos[cat].reduce((s, c) => s + c.v, 0);
+      return `<tr><td class="rg-un"><span class="pill pill-blue">${escHtml(cat)}</span></td>${cels}<td class="rg-tot">${moeda(tot)}</td></tr>`;
+    }).join('');
+    const totMes = MESES.map((_, mi) => cats.reduce((s, cat) => s + grupos[cat][mi].v, 0));
+    tfoot.innerHTML = `<tr><td class="rg-un">Total</td>${totMes.map((v, mi) =>
+      `<td class="rg-c${mi === mesSel ? ' rg-atual' : ''}">${v > 0 ? moeda(v) : ''}</td>`).join('')}<td class="rg-tot">${moeda(totMes.reduce((a, b) => a + b, 0))}</td></tr>`;
+    return;
+  }
+
+  linhasDespesasCSV = rows;
+  thead.innerHTML = `<tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th><th>Status</th></tr>`;
+  tfoot.innerHTML = '';
   if (rows.length === 0) {
     tb.innerHTML = `<tr class="empty-row"><td colspan="6">Nenhuma despesa encontrada</td></tr>`;
     return;
@@ -1791,6 +1846,7 @@ timerEl.textContent = formatSecs(refreshSecsLeft);
 document.getElementById('fil-rec-mes').addEventListener('change', renderReceitas);
 document.getElementById('fil-rec-status').addEventListener('change', renderReceitas);
 document.getElementById('fil-desp-cat').addEventListener('change', renderDespesas);
+document.getElementById('fil-desp-visao').addEventListener('change', renderDespesas);
 document.getElementById('fil-desp-status').addEventListener('change', renderDespesas);
 document.getElementById('btn-csv-rec').addEventListener('click', exportarReceitasCSV);
 document.getElementById('btn-csv-desp').addEventListener('click', exportarDespesasCSV);

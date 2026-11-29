@@ -328,6 +328,10 @@
     .rec-grid tfoot td { background: var(--surface); }
     .rec-grid .rg-aberto { background: rgba(229,62,62,.16); color: #e53e3e; font-weight: 700; }
     .inad-grid .rg-c { min-width: 54px; }
+    .desp-grid .rg-desp { background: rgba(237,137,54,.13); font-variant-numeric: tabular-nums; cursor: help; }
+    .desp-grid .rg-apagar { background: rgba(243,156,18,.22); color: #c05621; font-weight: 700; font-variant-numeric: tabular-nums; cursor: help; }
+    .desp-grid .rg-tot { color: var(--c-despesas); }
+    .desp-grid .rg-un { min-width: 110px; }
     .inad-grid .rg-pago { color: #38a169; font-weight: 700; }
 
     /* ── Pills ── */

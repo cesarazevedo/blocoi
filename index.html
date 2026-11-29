@@ -310,6 +310,10 @@
         </div>
       </div>
       <div class="filter-bar">
+        <select class="filter-select" id="fil-desp-visao" aria-label="Forma de exibir as despesas">
+          <option value="grade">Todos os meses (grade)</option>
+          <option value="lista">Lançamentos do mês</option>
+        </select>
         <select class="filter-select" id="fil-desp-cat" aria-label="Filtrar despesas por categoria">
           <option value="">Todas as categorias</option>
         </select>
@@ -324,8 +328,9 @@
       <div class="card">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th><th>Status</th></tr></thead>
+            <thead id="thead-despesas"></thead>
             <tbody id="tbody-despesas"></tbody>
+            <tfoot id="tfoot-despesas"></tfoot>
           </table>
         </div>
       </div>

@@ -7,7 +7,15 @@ const REGIMENTO = [
       'É permitida a presença de animais domésticos nas unidades residenciais e sua circulação pelas áreas comuns, desde que respeitadas as regras de segurança, higiene e sossego.',
       'Os animais devem circular pelas áreas comuns sempre acompanhados de seu responsável e com coleira. O uso de focinheira é obrigatório quando exigido pela legislação aplicável ou necessário à segurança.',
       'É obrigatório o recolhimento imediato de dejetos nas áreas comuns. Os animais não podem permanecer nesses espaços sem a supervisão de seu responsável.',
-      'O condômino é responsável pelos danos e prejuízos causados por seu animal.'
+      'O animal deve ser conduzido nas áreas comuns por pessoa capaz de controlá-lo, com coleira e guia curta.',
+      'A vacinação do animal deve estar em dia, especialmente a antirrábica. Em caso de mordida ou outro incidente, o responsável deve apresentar o comprovante quando solicitado pela administração.',
+      'Se o animal sujar as áreas comuns (fezes, urina, pelos ou vômito), o responsável deve recolher e limpar o local imediatamente.',
+      'Não é permitido levar o animal às áreas comuns, inclusive jardins e canteiros, com a finalidade de fazer suas necessidades.',
+      'A unidade onde vive o animal deve ser mantida limpa, de modo a não causar mau cheiro nem atrair insetos que incomodem os vizinhos.',
+      'O responsável deve evitar latidos, uivos ou miados constantes que perturbem o sossego dos vizinhos, principalmente durante o horário de silêncio (22h às 8h em dias úteis e 22h às 9h nos finais de semana e feriados).',
+      'Animais que fazem barulho excessivo quando ficam sozinhos não devem permanecer longos períodos desacompanhados sem que o responsável adote providências para evitar o incômodo.',
+      'O condômino é responsável pelos danos e prejuízos causados por seu animal.',
+      'Maus-tratos e abandono de animais são crime (Lei nº 9.605/1998, art. 32), com pena maior quando se tratar de cães e gatos (Lei nº 14.064/2020). Casos suspeitos podem ser comunicados à administração e às autoridades competentes.'
     ]
   },
   {

@@ -2185,38 +2185,73 @@ function gerarPDF() {
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...C.green);
     doc.text('Todas as unidades estão em dia!', mg, y + 6);
   } else {
-    doc.autoTable({
-      startY: y,
-      head: [['Unidade', 'Meses em Aberto', 'Nº de Meses', 'Valor em Aberto']],
-      body: inadList.map(r => [
+    // Grade Unidade × Mês (como na tela): célula vermelha com X = mês em aberto
+    const temAntigos = inadList.some(r => r.mesesAbertos.some(m => m.mes.includes('/')));
+    const nAntigos = r => r.mesesAbertos.filter(m => m.mes.includes('/')).length;
+    const mesesAtuais = r => new Set(r.mesesAbertos.filter(m => !m.mes.includes('/')).map(m => m.idx));
+    const colN = 1 + MESES.length + (temAntigos ? 1 : 0);   // posição de "Nº Meses"
+    const colAnt = temAntigos ? 1 : -1;
+    const colMes0 = temAntigos ? 2 : 1;
+    const totAnt = inadList.reduce((a, r) => a + nAntigos(r), 0);
+    const totMesCol = MESES.map((_, mi) => inadList.filter(r => mesesAtuais(r).has(mi)).length);
+
+    const head = [['Unidade', ...(temAntigos ? ['Anos ant.'] : []), ...MESES, 'Nº Meses', 'Valor em Aberto']];
+    const body = inadList.map(r => {
+      const ab = mesesAtuais(r);
+      return [
         pdfStr(nomUnidade(r.unidade)),
-        r.mesesAbertos.map(m => m.mes).join(', '),
+        ...(temAntigos ? [nAntigos(r) ? String(nAntigos(r)) : ''] : []),
+        ...MESES.map((_, mi) => ab.has(mi) ? 'X' : ''),
         String(r.mesesAbertos.length),
         r.valorAberto > 0 ? moeda(r.valorAberto) : '—'
-      ]),
-      foot: [['Total', '', String(inadList.reduce((s, r) => s + r.mesesAbertos.length, 0)), moeda(totalValorAberto)]],
+      ];
+    });
+    const foot = [['Total', ...(temAntigos ? [totAnt ? String(totAnt) : ''] : []),
+      ...totMesCol.map(n => n ? String(n) : ''),
+      String(inadList.reduce((a, r) => a + r.mesesAbertos.length, 0)), moeda(totalValorAberto)]];
+
+    const colStyles = { 0: { cellWidth: 15, halign: 'left' } };
+    if (temAntigos) colStyles[colAnt] = { cellWidth: 12, halign: 'center' };
+    MESES.forEach((_, mi) => { colStyles[colMes0 + mi] = { cellWidth: 8.2, halign: 'center' }; });
+    colStyles[colN] = { cellWidth: 12, halign: 'center' };
+    colStyles[colN + 1] = { cellWidth: 'auto', halign: 'right' };
+
+    doc.autoTable({
+      startY: y,
+      head, body, foot,
       showFoot: 'lastPage',
       margin: { left: mg, right: mg },
-      styles: { fontSize: 9, cellPadding: { top: 4, bottom: 4, left: 5, right: 5 }, textColor: C.dark },
-      headStyles: { fillColor: C.pink, textColor: [255,255,255], fontStyle: 'bold' },
+      styles: { fontSize: 7.5, cellPadding: { top: 3.2, bottom: 3.2, left: 1, right: 1 }, textColor: C.dark, lineColor: C.lgray, lineWidth: 0.2, halign: 'center', valign: 'middle' },
+      headStyles: { fillColor: C.pink, textColor: [255,255,255], fontStyle: 'bold', lineColor: C.pink },
       footStyles: { fillColor: C.lgray, textColor: C.dark, fontStyle: 'bold' },
       alternateRowStyles: { fillColor: C.surf },
-      columnStyles: { 0: { cellWidth: 28 }, 1: { cellWidth: 'auto' }, 2: { cellWidth: 30, halign: 'center' }, 3: { cellWidth: 45, halign: 'right' } },
+      columnStyles: colStyles,
       didParseCell(data) {
-        if (data.column.index === 2 && data.section === 'body') {
+        const c = data.column.index;
+        if (c === 0) { data.cell.styles.halign = 'left'; data.cell.styles.fontStyle = 'bold'; data.cell.styles.cellPadding = { top: 3.2, bottom: 3.2, left: 2.5, right: 1 }; }
+        if (c === colN + 1) data.cell.styles.halign = 'right';
+        if (data.section !== 'body') return;
+        if ((c >= colMes0 && c < colMes0 + MESES.length) || c === colAnt) {
+          if (data.cell.raw) {
+            data.cell.styles.fillColor = [254,215,215];
+            data.cell.styles.textColor = [197,48,48];
+            data.cell.styles.fontStyle = 'bold';
+          }
+        }
+        if (c === colN) {
           const n = parseInt(data.cell.raw || '0');
           data.cell.styles.fontStyle = 'bold';
           data.cell.styles.textColor = n >= 3 ? [197,48,48] : n >= 2 ? [151,74,10] : C.dark;
         }
-        if (data.column.index === 3 && data.section === 'body' && data.cell.raw !== '—') {
+        if (c === colN + 1 && data.cell.raw !== '—') {
           data.cell.styles.fontStyle = 'bold';
           data.cell.styles.textColor = [197,48,48];
         }
-        // columnStyles só se aplica ao body; alinha cabeçalho e rodapé com as colunas
-        if (data.column.index === 2) data.cell.styles.halign = 'center';
-        if (data.column.index === 3) data.cell.styles.halign = 'right';
       }
     });
+    const yFim = doc.lastAutoTable.finalY + 5;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...C.gray);
+    doc.text(pdfStr('X = mês vencido e não pago' + (temAntigos ? '   |   "Anos ant." = meses em aberto de anos anteriores' : '')), mg, yFim);
   }
 
   doc.save(pdfStr(`prestacao-contas-${mesLabel}-${anoSel}`) + '.pdf');

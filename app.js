@@ -1851,10 +1851,16 @@ async function carregar(forcarAtualizacao = false) {
     if (typeof renderAnalises === 'function') renderAnalises(forcarAtualizacao);
     mostrarIndicadorCache(sheets);
   } catch(e) {
-    alert('Erro ao carregar dados: ' + e.message);
     console.error(e);
+    if (dadosDespesas.length === 0) {
+      // Sem nenhum dado na tela: mostra aviso na própria página, com botão para tentar de novo
+      document.getElementById('loading').classList.add('erro');
+      return;
+    }
+    alert('Erro ao carregar dados: ' + e.message);
   }
   primeiraCarga = false;
+  document.getElementById('loading').classList.remove('erro');
   document.getElementById('loading').classList.add('hidden');
 }
 
@@ -1959,11 +1965,18 @@ document.getElementById('btn-fs-up').addEventListener('click', () => { if (fsIdx
 aplicarFonte();
 
 // ── Dark mode ─────────────────────────────────────────────────
+document.getElementById('btn-retry').addEventListener('click', () => {
+  document.getElementById('loading').classList.remove('erro');
+  carregar(true);
+});
 document.getElementById('dark-toggle').addEventListener('click', () => {
   const html = document.documentElement;
   const dark = html.dataset.theme === 'dark';
   html.dataset.theme = dark ? 'light' : 'dark';
   document.getElementById('dark-toggle').textContent = dark ? '🌙' : '☀️';
+  // Barra do navegador no celular acompanha o tema
+  const metaTema = document.querySelector('meta[name="theme-color"]');
+  if (metaTema) metaTema.setAttribute('content', dark ? '#667eea' : '#0f1117');
   renderGaugeAdimplencia(); renderTendenciaInad();
   if (typeof anRenderCategorias === 'function') anRenderCategorias();
   renderBarChart(); renderDoughnut(); renderDRE(); if (fundoChart) { fundoChart.destroy(); fundoChart=null; renderFundo(); }

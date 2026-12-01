@@ -201,6 +201,7 @@ function renderDashboard() {
   set('kpi-caixa-desp', moeda(despAcum));
   set('kpi-caixa-mes',  moeda(saldoMes));
   renderSparkline();
+  renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplCount);
 
   set('kpi-receitas',    moeda(recMes));
   set('kpi-receitas-sub', `${pagas} de ${total} unidades pagas`);
@@ -242,6 +243,61 @@ function renderDashboard() {
   renderProjecaoCaixa();
   renderBarChart();
   renderDoughnut(despMes);
+}
+
+// ── Diagnóstico: autonomia do caixa + alertas ─────────────────
+// Autonomia = saldo em caixa ÷ média mensal de despesas (como "quantos
+// dias a gasolina do tanque dura"). Usa só meses fechados, antes do selecionado.
+function renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplCount) {
+  const box = document.getElementById('diagnostico');
+  if (!box) return;
+  const somaMes = (m, cat) => dadosDespesas
+    .filter(d => d.dataParts && parseInt(d.dataParts[2]) === anoSel && parseInt(d.dataParts[1]) - 1 === m && (cat === undefined || d.categoria === cat))
+    .reduce((s, d) => s + d.valor, 0);
+
+  // Até 6 meses anteriores ao selecionado que tenham despesas lançadas
+  const ref = [];
+  for (let i = mesSel - 1; i >= 0 && ref.length < 6; i--) if (somaMes(i) > 0) ref.push(i);
+  if (ref.length === 0) { box.style.display = 'none'; return; }
+  box.style.display = '';
+
+  const mediaDesp = ref.reduce((s, i) => s + somaMes(i), 0) / ref.length;
+  const elV = document.getElementById('diag-auto-valor');
+  if (saldoCaixa <= 0) {
+    elV.textContent = '0 meses';
+    elV.style.color = '#e53e3e';
+  } else {
+    const meses = saldoCaixa / mediaDesp;
+    elV.textContent = (meses >= 10 ? Math.round(meses) : meses.toFixed(1).replace('.', ',')) + ' meses';
+    elV.style.color = meses < 2 ? '#e53e3e' : meses < 4 ? '#f7971e' : '#11998e';
+  }
+  set('diag-auto-sub', `Caixa ${moeda(saldoCaixa)} ÷ gasto médio ${moeda(mediaDesp)}/mês (últimos ${ref.length} meses)`);
+
+  const alertas = [];
+  if (saldoCaixa > 0 && saldoCaixa / mediaDesp < 2)
+    alertas.push(['bad', `Caixa baixo: cobre menos de 2 meses de despesas.`]);
+  if (saldoCaixa <= 0)
+    alertas.push(['bad', `Caixa zerado ou negativo.`]);
+
+  // Categorias bem acima da média dos meses anteriores
+  const cats = [...new Set(despMesAtual(dadosDespesas, mesSel, anoSel).map(d => d.categoria))];
+  cats.forEach(cat => {
+    const atual = somaMes(mesSel, cat);
+    const media = ref.reduce((s, i) => s + somaMes(i, cat), 0) / ref.length;
+    if (media > 0 && atual > media * 1.25 && atual - media >= 50) {
+      const pct = Math.round((atual / media - 1) * 100);
+      alertas.push(['warn', `<b>${cat}</b> está ${pct}% acima da média (${moeda(atual)} contra ${moeda(media)}).`]);
+    }
+  });
+
+  if (mesJaVenceu && inadimplCount > 0)
+    alertas.push(['warn', `${inadimplCount} unidade(s) com taxa em aberto em ${MESES[mesSel]}/${anoSel}.`]);
+  if (alertas.length === 0)
+    alertas.push(['ok', 'Tudo em ordem: nenhum alerta neste mês.']);
+
+  const cls = { bad: 'bad', warn: 'warn', ok: 'ok' };
+  document.getElementById('diag-alertas').innerHTML =
+    alertas.map(([t, msg]) => `<div class="diag-alerta ${cls[t]}">${t === 'ok' ? '✅' : '⚠️'} ${msg}</div>`).join('');
 }
 
 function renderReceitas() {

@@ -631,3 +631,9 @@
     .diag-alerta.bad  { border-color:#e53e3e; }
     .diag-alerta.ok   { border-color:#11998e; }
     @media (max-width:700px) { .diag-card { flex-direction:column; } .diag-auto { flex:none; } }
+
+    /* Erro ao carregar */
+    #loading.erro .spinner, #loading.erro #loading-msg { display: none; }
+    #loading.erro #loading-error { display: block !important; text-align: center; padding: 0 24px; }
+    #loading-error p { margin-bottom: 14px; }
+    #btn-retry { background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font-size: 0.9rem; cursor: pointer; }

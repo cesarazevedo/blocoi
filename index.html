@@ -8,6 +8,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <meta name="theme-color" content="#667eea" />
+  <meta name="description" content="Controle financeiro do condomínio: receitas, despesas, inadimplência e prestação de contas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Controle Condominial">
+  <meta property="og:description" content="Resumo financeiro, DRE e prestação de contas do condomínio.">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -19,7 +23,11 @@
 <!-- Loading -->
 <div id="loading">
   <div class="spinner"></div>
-  <p>Carregando dados da planilha…</p>
+  <p id="loading-msg">Carregando dados da planilha…</p>
+  <div id="loading-error" role="alert" style="display:none">
+    <p>Não foi possível carregar os dados. Verifique a internet e tente de novo.</p>
+    <button type="button" id="btn-retry">Tentar novamente</button>
+  </div>
 </div>
 
 <!-- ── Header ── -->
@@ -83,21 +91,21 @@
     <button type="button" class="nav-btn active" data-tab="dashboard" aria-current="page"><span>📊</span> Resumo das Finanças</button>
     <div class="sidebar-sep"></div>
     <span class="sidebar-label">Financeiro</span>
-    <button type="button" class="nav-btn" data-tab="receitas"><span>💰</span> Receitas</button>
-    <button type="button" class="nav-btn" data-tab="despesas"><span>💸</span> Despesas</button>
-    <button type="button" class="nav-btn" data-tab="inadimplencia"><span>⚠️</span> Inadimplência <span class="nav-badge" id="badge-inad">—</span></button>
-    <button type="button" class="nav-btn" data-tab="dre"><span>📋</span> DRE</button>
-    <button type="button" class="nav-btn" data-tab="analises"><span>🔎</span> Análises</button>
+    <button type="button" class="nav-btn" data-tab="receitas"><span aria-hidden="true">💰</span> Receitas</button>
+    <button type="button" class="nav-btn" data-tab="despesas"><span aria-hidden="true">💸</span> Despesas</button>
+    <button type="button" class="nav-btn" data-tab="inadimplencia"><span aria-hidden="true">⚠️</span> Inadimplência <span class="nav-badge" id="badge-inad">—</span></button>
+    <button type="button" class="nav-btn" data-tab="dre"><span aria-hidden="true">📋</span> DRE</button>
+    <button type="button" class="nav-btn" data-tab="analises"><span aria-hidden="true">🔎</span> Análises</button>
     <div class="sidebar-sep"></div>
     <span class="sidebar-label">Gestão</span>
-    <button type="button" class="nav-btn" data-tab="obras"><span>🏗️</span> Simulação de Obras</button>
-    <button type="button" class="nav-btn" data-tab="regimento"><span>📜</span> Regimento</button>
-    <button type="button" class="nav-btn" data-tab="contatos"><span>📇</span> Contatos</button>
-    <button type="button" class="nav-btn" data-tab="manutencoes"><span>🔧</span> Manutenções <span class="nav-badge" id="badge-manut" style="display:none"></span></button>
-    <button type="button" class="nav-btn" data-tab="faq"><span>❓</span> Perguntas Frequentes</button>
+    <button type="button" class="nav-btn" data-tab="obras"><span aria-hidden="true">🏗️</span> Simulação de Obras</button>
+    <button type="button" class="nav-btn" data-tab="regimento"><span aria-hidden="true">📜</span> Regimento</button>
+    <button type="button" class="nav-btn" data-tab="contatos"><span aria-hidden="true">📇</span> Contatos</button>
+    <button type="button" class="nav-btn" data-tab="manutencoes"><span aria-hidden="true">🔧</span> Manutenções <span class="nav-badge" id="badge-manut" style="display:none"></span></button>
+    <button type="button" class="nav-btn" data-tab="faq"><span aria-hidden="true">❓</span> Perguntas Frequentes</button>
     <div class="sidebar-sep"></div>
     <span class="sidebar-label">Gestão anterior</span>
-    <button type="button" class="nav-btn" data-tab="gestao-anterior"><span>🗂️</span> Prestação de Contas</button>
+    <button type="button" class="nav-btn" data-tab="gestao-anterior"><span aria-hidden="true">🗂️</span> Prestação de Contas</button>
   </nav>
 
   <!-- Content -->

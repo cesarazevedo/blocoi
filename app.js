@@ -246,7 +246,7 @@ function renderDashboard() {
 }
 
 // ── Diagnóstico: autonomia do caixa + alertas ─────────────────
-// Autonomia = saldo em caixa ÷ média mensal de despesas (como "quantos
+// Autonomia = saldo em caixa ÷ despesas básicas mensais, Energia + 1 Limpeza (como "quantos
 // dias a gasolina do tanque dura"). Usa só meses fechados, antes do selecionado.
 function renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplCount) {
   const box = document.getElementById('diagnostico');
@@ -261,9 +261,22 @@ function renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplC
   if (ref.length === 0) { box.style.display = 'none'; return; }
   box.style.display = '';
 
-  const mediaDesp = ref.reduce((s, i) => s + somaMes(i), 0) / ref.length;
+  // Despesa básica mensal = 1 conta de Energia + 1 Limpeza (valor médio de cada).
+  // Usa o valor médio por lançamento, assim mês com 2 limpezas não pesa em dobro.
+  const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const mediaCat = nome => {
+    const v = dadosDespesas.filter(d => d.dataParts && parseInt(d.dataParts[2]) === anoSel
+      && ref.includes(parseInt(d.dataParts[1]) - 1) && norm(d.categoria).includes(nome)).map(d => d.valor);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+  };
+  const mediaEnergia = mediaCat('energia');
+  const mediaLimpeza = mediaCat('limpeza');
+  const mediaDesp = mediaEnergia + mediaLimpeza;
   const elV = document.getElementById('diag-auto-valor');
-  if (saldoCaixa <= 0) {
+  if (mediaDesp <= 0) {
+    elV.textContent = '—'; elV.style.color = '';
+    set('diag-auto-sub', 'Sem lançamentos de Energia ou Limpeza para calcular.');
+  } else if (saldoCaixa <= 0) {
     elV.textContent = '0 meses';
     elV.style.color = '#e53e3e';
   } else {
@@ -271,11 +284,12 @@ function renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplC
     elV.textContent = (meses >= 10 ? Math.round(meses) : meses.toFixed(1).replace('.', ',')) + ' meses';
     elV.style.color = meses < 2 ? '#e53e3e' : meses < 4 ? '#f7971e' : '#11998e';
   }
-  set('diag-auto-sub', `Caixa ${moeda(saldoCaixa)} ÷ gasto médio ${moeda(mediaDesp)}/mês (últimos ${ref.length} meses)`);
+  if (mediaDesp > 0)
+    set('diag-auto-sub', `Caixa ${moeda(saldoCaixa)} ÷ despesas básicas ${moeda(mediaDesp)}/mês (Energia ${moeda(mediaEnergia)} + Limpeza ${moeda(mediaLimpeza)})`);
 
   const alertas = [];
-  if (saldoCaixa > 0 && saldoCaixa / mediaDesp < 2)
-    alertas.push(['bad', `Caixa baixo: cobre menos de 2 meses de despesas.`]);
+  if (mediaDesp > 0 && saldoCaixa > 0 && saldoCaixa / mediaDesp < 2)
+    alertas.push(['bad', `Caixa baixo: cobre menos de 2 meses das despesas básicas (Energia + Limpeza).`]);
   if (saldoCaixa <= 0)
     alertas.push(['bad', `Caixa zerado ou negativo.`]);
 

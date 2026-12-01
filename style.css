@@ -618,3 +618,16 @@
     .pend-resolvidas { max-width: 800px; }
     .pend-resolvidas summary { cursor: pointer; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px; }
     .pend-resolvidas .manut-card { margin-bottom: 12px; }
+
+    /* Diagnóstico: autonomia + alertas */
+    .diag-card { display:flex; gap:20px; align-items:stretch; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px 20px; margin-bottom:16px; }
+    .diag-auto { flex:0 0 190px; }
+    .diag-label { font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+    .diag-value { font-size:1.8rem; font-weight:800; line-height:1.1; color:var(--text); }
+    .diag-sub { font-size:0.75rem; color:var(--text-muted); margin-top:6px; }
+    .diag-alertas { flex:1; display:flex; flex-direction:column; gap:8px; justify-content:center; }
+    .diag-alerta { font-size:0.82rem; padding:8px 12px; border-radius:8px; border-left:4px solid; background:var(--surface2,var(--surface)); color:var(--text); }
+    .diag-alerta.warn { border-color:#f7971e; }
+    .diag-alerta.bad  { border-color:#e53e3e; }
+    .diag-alerta.ok   { border-color:#11998e; }
+    @media (max-width:700px) { .diag-card { flex-direction:column; } .diag-auto { flex:none; } }

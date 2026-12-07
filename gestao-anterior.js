@@ -30,7 +30,8 @@ const GESTAO_ANTERIOR = {
   repasses: [
     { data: '09/09/2026', valor: 1000.00 },
     { data: '08/10/2026', valor: 1000.00 },
-    { data: '10/11/2026', valor: 1000.00 }
+    { data: '10/11/2026', valor: 1000.00 },
+    { data: null, valor: 1000.00 }   // 4ª parcela: data não informada
   ],
   // Ajustes: pagamentos que o condômino comprovou, mas que não constam na planilha
   // da gestão anterior. O mês passa a contar como PAGO (some da inadimplência e das
@@ -311,12 +312,12 @@ function gaRenderResumo() {
   const saldoAjustado = saldoFinal + ajuste;
   const repassado = g.repasses.reduce((s, p) => s + p.valor, 0);
   const falta = saldoAjustado - repassado;
-  const ultima = g.repasses.length ? g.repasses[g.repasses.length - 1].data : null;
+  const ultima = g.repasses.filter(p => p.data).map(p => p.data).pop() || null;
   document.getElementById('ga-repasse').innerHTML = `
     <tr><td>Saldo da gestão anterior (conforme prestação de contas)</td><td class="ga-num">${moeda(saldoFinal)}</td></tr>
     ${ajuste ? `<tr><td>+ Ajuste: pagamentos comprovados e não registrados (veja o card abaixo)</td><td class="ga-num">${moeda(ajuste)}</td></tr>
     <tr class="ga-sub"><td>= Saldo ajustado a repassar</td><td class="ga-num">${moeda(saldoAjustado)}</td></tr>` : ''}
-    ${g.repasses.map((p, i) => `<tr><td>− Parcela ${i + 1} · recebida em ${p.data}</td><td class="ga-num">${moeda(p.valor)}</td></tr>`).join('')}
+    ${g.repasses.map((p, i) => `<tr><td>− Parcela ${i + 1} · ${p.data ? 'recebida em ' + p.data : 'recebida (data não informada)'}</td><td class="ga-num">${moeda(p.valor)}</td></tr>`).join('')}
     <tr class="ga-sub"><td>= Já repassado (${g.repasses.length} parcela${g.repasses.length === 1 ? '' : 's'})</td><td class="ga-num">${moeda(repassado)}</td></tr>
     <tr class="ga-total"><td>= Falta repassar</td><td class="ga-num">${moeda(falta)}</td></tr>`;
   document.getElementById('ga-repasse-nota').textContent = ultima

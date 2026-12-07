@@ -31,7 +31,7 @@ const GESTAO_ANTERIOR = {
     { data: '09/09/2026', valor: 1000.00 },
     { data: '08/10/2026', valor: 1000.00 },
     { data: '10/11/2026', valor: 1000.00 },
-    { data: null, valor: 1000.00 }   // 4ª parcela: data não informada
+    { data: '06/12/2026', valor: 1000.00 }
   ],
   // Ajustes: pagamentos que o condômino comprovou, mas que não constam na planilha
   // da gestão anterior. O mês passa a contar como PAGO (some da inadimplência e das

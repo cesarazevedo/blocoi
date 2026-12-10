@@ -640,8 +640,9 @@ function unidadePaga(r, idx, ano = anoSel) {
 
 // ── Regra de vencimento: dia 10 do mês seguinte ───────────────
 function mesVencido(mesIdx, ano) {
-  // mesIdx=0 (Jan) vence dia 10/Fev, mesIdx=11 (Dez) vence 10/Jan do ano seguinte
-  return new Date() >= new Date(ano, mesIdx + 1, 10);
+  // mesIdx=0 (Jan) vence dia 10/Fev, mesIdx=11 (Dez) vence 10/Jan do ano seguinte.
+  // O dia 10 ainda é prazo de pagamento: só fica vencido a partir do dia 11 (00:00).
+  return new Date() >= new Date(ano, mesIdx + 1, 11);
 }
 
 // ── Charts ────────────────────────────────────────────────────

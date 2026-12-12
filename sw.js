@@ -1,4 +1,4 @@
-const CACHE = 'blocoi-v38';
+const CACHE = 'blocoi-v39';
 const STATIC_ASSETS = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
     // Network-first: sempre busca versão mais recente, cai no cache só se offline.
     // Assim não é preciso trocar a versão do cache a cada mudança.
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: 'no-cache' })
         .then(res => {
           const clone = res.clone();
           caches.open(CACHE).then(c => c.put(e.request, clone));

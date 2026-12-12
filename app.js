@@ -881,6 +881,60 @@ function renderGaugeAdimplencia() {
   });
 }
 
+// Imagem do gráfico "Tendência de Inadimplência" (com fundo, título e rodapé)
+async function inadTendBlob() {
+  if (!inadTendChart) return null;
+  const src = inadTendChart.canvas;
+  const escuro = isDark();
+  const bg = escuro ? '#1a1d2e' : '#ffffff';
+  const fg = escuro ? '#e2e8f0' : '#2d3748';
+  const mudo = escuro ? '#a0aec0' : '#718096';
+  const pad = 32, topo = 70, rodape = 44;
+  const cv = document.createElement('canvas');
+  cv.width = src.width + pad * 2;
+  cv.height = src.height + topo + rodape;
+  const c = cv.getContext('2d');
+  c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height);
+  c.fillStyle = fg; c.font = 'bold 28px sans-serif'; c.textBaseline = 'middle';
+  c.fillText(`Tendência de Inadimplência · ${anoSel}`, pad, 36);
+  const badgeEl = document.getElementById('inad-trend-badge');
+  if (badgeEl && badgeEl.textContent !== '—') {
+    c.fillStyle = badgeEl.style.color || mudo; c.font = 'bold 22px sans-serif'; c.textAlign = 'right';
+    c.fillText(badgeEl.textContent, cv.width - pad, 36);
+    c.textAlign = 'left';
+  }
+  c.drawImage(src, pad, topo);
+  c.fillStyle = mudo; c.font = '18px sans-serif';
+  c.fillText('Controle Condominial', pad, cv.height - 22);
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+
+function inadTendBaixar(blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tendencia-inadimplencia-${anoSel}.png`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function inadTendCompartilhar() {
+  const blob = await inadTendBlob();
+  if (!blob) { alert('Ainda não há dados de inadimplência para compartilhar.'); return; }
+  const file = new File([blob], `tendencia-inadimplencia-${anoSel}.png`, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: `Tendência de Inadimplência ${anoSel}` }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  inadTendBaixar(blob);
+}
+
+document.getElementById('btn-inad-compartilhar')?.addEventListener('click', inadTendCompartilhar);
+document.getElementById('btn-inad-baixar')?.addEventListener('click', async () => {
+  const blob = await inadTendBlob();
+  if (blob) inadTendBaixar(blob);
+  else alert('Ainda não há dados de inadimplência para baixar.');
+});
+
 function renderTendenciaInad() {
   const ctx = document.getElementById('chart-inad-trend');
   if (!ctx) return;

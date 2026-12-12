@@ -928,11 +928,15 @@ async function inadTendCompartilhar() {
   inadTendBaixar(blob);
 }
 
-document.getElementById('btn-inad-compartilhar')?.addEventListener('click', inadTendCompartilhar);
+document.getElementById('btn-inad-compartilhar')?.addEventListener('click', async () => {
+  try { await inadTendCompartilhar(); } catch (e) { alert('Não foi possível compartilhar: ' + e.message); }
+});
 document.getElementById('btn-inad-baixar')?.addEventListener('click', async () => {
-  const blob = await inadTendBlob();
-  if (blob) inadTendBaixar(blob);
-  else alert('Ainda não há dados de inadimplência para baixar.');
+  try {
+    const blob = await inadTendBlob();
+    if (blob) inadTendBaixar(blob);
+    else alert('Ainda não há dados de inadimplência para baixar.');
+  } catch (e) { alert('Não foi possível baixar: ' + e.message); }
 });
 
 function renderTendenciaInad() {

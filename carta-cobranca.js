@@ -101,22 +101,47 @@ function gerarCartaCobranca(unidade) {
 
   doc.setFontSize(11); doc.text(`Unidade: ${unidade}`, mg, 52);
   doc.setFontSize(10);
-  // Escreve parágrafos com trechos em negrito, quebrando linha na mão
-  // (o jsPDF não mistura negrito e normal na mesma frase sozinho).
+  // Escreve parágrafos justificados, com trechos em negrito, quebrando linha na mão
+  // (o jsPDF não mistura negrito e normal na mesma frase, nem justifica sozinho).
+  // Analogia: primeiro "arruma as palavras nas prateleiras" (linhas); depois, em cada
+  // prateleira cheia, reparte a folga igualmente entre os espaços para as pontas encostarem.
   const maxW = PW - mg * 2, lh = 5;
   let y = 60;
+  const larguraDe = (t, neg) => { doc.setFont('helvetica', neg ? 'bold' : 'normal'); return doc.getTextWidth(t); };
   const paragrafo = (partes) => {
+    // 1) Separa em "palavras" (pedaços colados, ex.: negrito + vírgula, ficam juntos)
     const palavras = [];
-    partes.forEach(([txt, neg]) => txt.split(/(\s+)/).forEach(t => { if (t) palavras.push({ t, neg }); }));
-    let x = mg;
-    palavras.forEach(w => {
-      doc.setFont('helvetica', w.neg ? 'bold' : 'normal');
-      const larg = doc.getTextWidth(w.t);
-      const espaco = /^\s+$/.test(w.t);
-      if (!espaco && x + larg > mg + maxW) { x = mg; y += lh; }
-      if (!(espaco && x === mg)) { doc.text(w.t, x, y); x += larg; }
+    let atual = null;
+    partes.forEach(([txt, neg]) => txt.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { atual = null; return; }
+      if (!atual) { atual = { pedacos: [], w: 0 }; palavras.push(atual); }
+      const w = larguraDe(t, neg);
+      atual.pedacos.push({ t, neg, w }); atual.w += w;
+    }));
+    // 2) Monta as linhas
+    const espaco = larguraDe(' ', false);
+    const linhas = [];
+    let linha = [], usado = 0;
+    palavras.forEach(p => {
+      const novoUso = linha.length ? usado + espaco + p.w : p.w;
+      if (linha.length && novoUso > maxW) { linhas.push(linha); linha = [p]; usado = p.w; }
+      else { linha.push(p); usado = novoUso; }
     });
-    y += lh + 4;
+    if (linha.length) linhas.push(linha);
+    // 3) Desenha; todas as linhas menos a última são esticadas até a margem direita
+    linhas.forEach((l, i) => {
+      const somaPalavras = l.reduce((t, p) => t + p.w, 0);
+      const ultima = i === linhas.length - 1;
+      const gap = (!ultima && l.length > 1) ? (maxW - somaPalavras) / (l.length - 1) : espaco;
+      let x = mg;
+      l.forEach(p => {
+        p.pedacos.forEach(pc => { doc.setFont('helvetica', pc.neg ? 'bold' : 'normal'); doc.text(pc.t, x, y); x += pc.w; });
+        x += gap;
+      });
+      y += lh;
+    });
+    y += 4;
   };
 
   const qtd = todos.length;

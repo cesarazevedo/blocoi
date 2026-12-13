@@ -1,6 +1,14 @@
 // ── Manual do sistema ─────────────────────────────────────────
 // Texto fixo no index.html (#tab-manual). Aqui só tem a busca e o "Abrir todos".
 (function () {
+  // botão ? do topo: abre o manual
+  const ajuda = document.getElementById('btn-ajuda');
+  if (ajuda) ajuda.addEventListener('click', () => {
+    const nav = document.querySelector('[data-tab="manual"]');
+    if (nav) nav.click();
+    document.getElementById('conteudo')?.scrollTo?.(0, 0);
+    window.scrollTo(0, 0);
+  });
   const lista = document.getElementById('manual-lista');
   if (!lista) return;
   const busca = document.getElementById('manual-busca');

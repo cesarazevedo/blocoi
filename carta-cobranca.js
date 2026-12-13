@@ -150,7 +150,7 @@ function gerarCartaCobranca(unidade) {
   paragrafo([[`Prezado(a) proprietário(a) da unidade ${unidade},`, false]]);
   paragrafo([['Em consulta ao controle financeiro do condomínio, identificamos ', false], [itemTxt, true],
              [', totalizando ', false], [moeda(tTotal), true], [`, conforme posição de ${cobrancaData(hoje)}. `, false],
-             ['Solicitamos sua colaboração para regularizar os débitos. Caso o pagamento já tenha sido realizado, pedimos que encaminhe os respectivos comprovantes para atualização do nosso controle financeiro. Agradecemos pela atenção e colaboração.', false]]);
+             ['Pedimos a gentileza de regularizar esses débitos; caso o pagamento já tenha sido realizado, basta nos encaminhar o comprovante para que possamos atualizar nosso controle financeiro. Agradecemos desde já a atenção e a colaboração.', false]]);
   y += 2;
 
   // ── Resumo geral por ano ──

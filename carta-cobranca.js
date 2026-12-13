@@ -131,8 +131,13 @@ function gerarCartaCobranca(unidade) {
   y += 2;
 
   // ── Resumo geral por ano ──
-  const secao = (titulo) => {
-    if (y > PH - 50) { doc.addPage(); y = 20; }
+  // Se a tabela inteira (título + cabeçalho + linhas + subtotal) não cabe no que
+  // sobrou da página, vai toda para a próxima — assim nunca fica cortada no meio.
+  const ALTURA_LINHA = 10; // mm, folga para cada linha da tabela
+  const secao = (titulo, linhas = 0) => {
+    const precisa = linhas ? 6 + (linhas + 2) * ALTURA_LINHA : 50;
+    const cabe = precisa <= PH - 30 - 20; // se nem numa página vazia cabe, deixa quebrar
+    if (linhas && cabe ? y + precisa > PH - 30 : y > PH - 50) { doc.addPage(); y = 20; }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...C.dark);
     doc.text(titulo, mg, y); y += 3;
   };
@@ -145,7 +150,7 @@ function gerarCartaCobranca(unidade) {
     showFoot: 'lastPage'
   };
 
-  secao('Resumo por ano');
+  secao('Resumo por ano', anos.length + (anteriores ? 1 : 0));
   doc.autoTable({
     ...estiloTabela, startY: y,
     head: [['Ano', 'Parcelas em aberto', 'Valor']],
@@ -161,7 +166,7 @@ function gerarCartaCobranca(unidade) {
 
   // ── Uma tabela por ano (detalhada) ──
   anos.forEach(a => {
-    secao(`Débitos de ${a.ano}`);
+    secao(`Débitos de ${a.ano}`, a.itens.length);
     doc.autoTable({
       ...estiloTabela, startY: y,
       head: [['Mês de referência', 'Gestão', 'Vencimento', 'Dias em atraso', 'Valor']],

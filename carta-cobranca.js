@@ -192,7 +192,8 @@ function gerarCartaCobranca(unidade) {
   }
 
   // ── Total geral em destaque ──
-  if (y > PH - 55) { doc.addPage(); y = 20; }
+  // Total + assinatura andam juntos: se não cabem os dois, vão os dois para a próxima página.
+  if (y + 56 > PH - 25) { doc.addPage(); y = 20; }
   doc.setFillColor(...C.surf); doc.setDrawColor(...C.red); doc.setLineWidth(0.5);
   doc.roundedRect(mg, y, PW - mg * 2, 16, 2, 2, 'FD');
   doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...C.dark);
@@ -202,7 +203,6 @@ function gerarCartaCobranca(unidade) {
   y += 24;
 
   // ── Espaço para assinatura do síndico ──
-  if (y + 40 > PH - 15) { doc.addPage(); y = 20; }
   y += 22;
   doc.setDrawColor(...C.dark); doc.setLineWidth(0.3);
   doc.line(PW / 2 - 40, y, PW / 2 + 40, y);

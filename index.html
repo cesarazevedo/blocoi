@@ -106,6 +106,9 @@
     <div class="sidebar-sep"></div>
     <span class="sidebar-label">Gestão anterior</span>
     <button type="button" class="nav-btn" data-tab="gestao-anterior"><span aria-hidden="true">🗂️</span> Prestação de Contas</button>
+    <div class="sidebar-sep"></div>
+    <span class="sidebar-label">Ajuda</span>
+    <button type="button" class="nav-btn" data-tab="manual"><span aria-hidden="true">📖</span> Manual do Sistema</button>
   </nav>
 
   <!-- Content -->
@@ -745,6 +748,179 @@
       <p class="hm-nota" style="text-align:center;margin-top:18px">Não achou sua dúvida? <button type="button" id="faq-ir-contatos" class="faq-link">Veja os contatos</button> e fale com a administração.</p>
     </div>
 
+    <!-- ════ MANUAL ════ -->
+    <div class="tab-pane" id="tab-manual">
+      <div class="page-title">
+        <h2 style="color:#5a67d8">📖 Manual do Sistema</h2>
+        <p>Um guia simples de tudo o que o site faz. Toque num tema para abrir.</p>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="faq-filtros">
+          <input id="manual-busca" type="search" aria-label="Buscar no manual" placeholder="Buscar no manual… (ex.: PDF, carta, tema)">
+          <button type="button" class="btn-icon resumo-btn" id="manual-abrir-todos">Abrir todos</button>
+          <span id="manual-contagem" class="faq-contagem"></span>
+        </div>
+      </div>
+      <div class="faq-lista" id="manual-lista">
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🚀 Primeiros passos</span></summary>
+          <div class="manual-corpo">
+<p>Pense no site como o <strong>quadro de avisos digital</strong> do prédio: tudo o que o condomínio arrecada e gasta fica aqui, aberto para qualquer morador.</p>
+<ul>
+<li><strong>☰ Menu</strong> (no celular): abre a lista de telas. No computador a lista já fica na lateral.</li>
+<li><strong>Mês e Ano</strong> (no topo): escolha o período que quer ver. Quase todas as telas mudam junto. <em>Exemplo: escolha "Março / 2026" e o Resumo mostra os números de março.</em></li>
+<li><strong>Buscar…</strong> (no topo): digite uma palavra e as linhas das tabelas que não combinam somem. <em>Exemplo: digite "elevador" na tela Despesas.</em> Apague o texto para ver tudo de novo.</li>
+<li><strong>⋮ Mais opções</strong>: no celular, guarda os botões de atualizar, PDF, WhatsApp, letra, imprimir e tema.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">📊 Resumo das Finanças</span></summary>
+          <div class="manual-corpo">
+<p>É a "capa" do site: a foto rápida das finanças do mês escolhido.</p>
+<ul>
+<li><strong>Saldo em Caixa</strong>: o dinheiro que o condomínio tem guardado agora (tudo que entrou menos tudo que saiu). É como o saldo da conta bancária.</li>
+<li><strong>Autonomia do caixa</strong>: por quantos meses o dinheiro aguenta se nada novo entrasse. Os alertas ao lado avisam quando algo merece atenção.</li>
+<li><strong>Receitas, Despesas, Saldo e Inadimplência do mês</strong>: quatro cartões com o essencial.</li>
+<li><strong>Média semestral</strong>: quanto se gasta por mês, em média, em cada tipo de despesa nos últimos seis meses.</li>
+<li><strong>Adimplência</strong>: o "velocímetro" de quantos moradores pagaram em dia.</li>
+<li><strong>Tendência de inadimplência</strong>, <strong>Maiores despesas</strong> e <strong>Projeção de caixa</strong> (uma estimativa dos próximos 3 meses).</li>
+<li><strong>Gráficos</strong> de receitas contra despesas e de despesas por categoria.</li>
+<li><strong>Últimos lançamentos</strong> e <strong>Comunicados recentes</strong> da administração.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">💰 Receitas</span></summary>
+          <div class="manual-corpo">
+<p>Tudo o que <strong>entrou</strong>: as taxas pagas por cada unidade, mês a mês.</p>
+<ul>
+<li>Os quatro cartões mostram o total arrecadado, quantas unidades pagaram, o valor médio por unidade e o que ainda está em aberto.</li>
+<li>Use os filtros <strong>mês</strong> e <strong>status</strong> (Pago, Em aberto, Isento) para achar o que procura. <em>Exemplo: "Janeiro" + "Em aberto" mostra quem não pagou em janeiro.</em></li>
+<li><strong>📤 Compartilhar imagem</strong> manda a tabela como foto. <strong>⬇️ Exportar CSV</strong> baixa uma planilha que abre no Excel.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">💸 Despesas</span></summary>
+          <div class="manual-corpo">
+<p>Tudo o que <strong>saiu</strong>: contas de luz, água, limpeza, manutenção, etc.</p>
+<ul>
+<li>Filtre por mês e por categoria, e use a busca do topo para achar um gasto específico.</li>
+<li><strong>⬇️ Exportar CSV</strong> baixa a lista para abrir no Excel.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">⚠️ Inadimplência</span></summary>
+          <div class="manual-corpo">
+<p>Mostra quem está com pagamentos em atraso. Os dados são do condomínio como um todo, para ajudar a administração a se organizar.</p>
+<ul>
+<li>Cartões com a taxa de inadimplência, unidades em atraso, o maior número de meses em aberto e unidades quitadas.</li>
+<li>A tabela mostra, mês a mês, o que está em aberto. Quanto mais atrasado, mais forte a cor.</li>
+<li><strong>📄 Gerar carta</strong>: cria uma carta de cobrança em PDF para a unidade escolhida, pronta para imprimir ou enviar.</li>
+<li>Atenção ao aviso amarelo: débitos da gestão anterior podem já ter sido pagos àquela gestão. Se for o seu caso, envie o comprovante ao síndico.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">📋 DRE — Demonstrativo de Resultado</span></summary>
+          <div class="manual-corpo">
+<p>"DRE" é o nome contábil para <strong>o extrato do ano</strong>: quanto entrou, quanto saiu e quanto sobrou, mês por mês.</p>
+<ul>
+<li>Cartões com total de receitas, despesas, resultado do ano e saldo em caixa.</li>
+<li>Gráfico com a evolução do saldo acumulado.</li>
+<li>Tabela mensal com receitas, despesas, resultado e acumulado. O botão <strong>📄 PDF</strong> gera o documento para guardar ou imprimir.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🔎 Análises</span></summary>
+          <div class="manual-corpo">
+<p>O site "lê" a planilha inteira (todos os anos) e aponta o que merece atenção, como um assistente que folheia as contas para você.</p>
+<ul>
+<li><strong>Insights automáticos</strong>: frases prontas, como "as despesas subiram X% em relação ao mês anterior".</li>
+<li><strong>Gastos fora do normal</strong>: avisa quando uma categoria gasta bem mais que a média. Gasto alto nem sempre é problema (pode ser uma obra ou um conserto pontual).</li>
+<li><strong>Gastos por categoria ao longo do tempo</strong>: gráfico dos últimos 12 meses.</li>
+<li><strong>Mapa de calor da adimplência</strong>: cada quadradinho é um mês. Verde = quase todo mundo pagou em dia; vermelho = muitos atrasos.</li>
+<li><strong>Resumo do mês para compartilhar</strong>: gera uma imagem ou um texto pronto para colar no grupo de moradores. Use <strong>📤 Compartilhar</strong>, <strong>⬇️ Baixar imagem</strong> ou <strong>📋 Copiar texto</strong>.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🏗️ Simulação de Obras</span></summary>
+          <div class="manual-corpo">
+<p>Uma calculadora para responder: <strong>"em quanto tempo conseguimos juntar dinheiro para esta obra?"</strong></p>
+<ol>
+<li>Em <em>Parâmetros Financeiros</em>, informe a taxa mensal, o número de unidades pagantes, a despesa média e a reserva inicial (o saldo em caixa já vem sugerido). O site calcula a <strong>sobra mensal</strong>.</li>
+<li>Em <em>Obras a Simular</em>, clique em <strong>+ Adicionar Obra</strong> e coloque nome e valor.</li>
+<li>O site mostra o prazo de cada obra e o progresso. <em>Exemplo: obra de R$ 12.000 com sobra de R$ 2.000 por mês = cerca de 6 meses.</em></li>
+</ol>
+<p>Há botões para <strong>🗑️ Limpar tudo</strong>, <strong>📄 Exportar PDF</strong> e compartilhar o relatório (imagem ou texto). Seus dados de simulação ficam guardados só no seu aparelho.</p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">📜 Regimento</span></summary>
+          <div class="manual-corpo">
+<p>O regimento interno do condomínio, escrito na própria tela para consultar a qualquer hora. Use <strong>📄 Baixar versão em PDF</strong> para guardar uma cópia.</p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">📇 Contatos</span></summary>
+          <div class="manual-corpo">
+<p>A "agenda do prédio": profissionais e prestadores de serviço. Busque por nome, cargo ou empresa, ou filtre por categoria. <em>Exemplo: categoria "Elétrica" mostra só os eletricistas.</em></p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🔧 Manutenções</span></summary>
+          <div class="manual-corpo">
+<p>Duas listas:</p>
+<ul>
+<li><strong>⏸️ Pendências</strong>: serviços parados ou em andamento e o que falta para resolver.</li>
+<li><strong>📅 Preventivas</strong>: revisões que se repetem (extintores, caixa d'água, elevador…). O site calcula a próxima data a partir das despesas lançadas. 🟢 em dia · 🟡 vence em até 30 dias · 🔴 atrasado. Uma bolinha no menu avisa quando há algo para olhar.</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">❓ Perguntas Frequentes</span></summary>
+          <div class="manual-corpo">
+<p>Respostas prontas para as dúvidas mais comuns. Digite uma palavra na busca (<em>"vencimento", "reforma"</em>) ou escolha uma categoria. Toque na pergunta para abrir a resposta. Não achou? Há um link para os Contatos.</p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🗂️ Prestação de Contas (gestão anterior)</span></summary>
+          <div class="manual-corpo">
+<p>As contas da gestão anterior (2024 até março/2026), guardadas separadas para não misturar com a gestão atual. Mostra como se chegou ao saldo, com receitas e despesas de cada ano. Use o botão <strong>← Ver gestão atual</strong> para voltar.</p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🧰 Botões do topo (ferramentas)</span></summary>
+          <div class="manual-corpo">
+<ul>
+<li><strong>↻ Atualizar</strong>: busca os dados novos da planilha na hora. O relógio ao lado mostra quando será a próxima atualização automática (a cada 5 minutos).</li>
+<li><strong>📄 Gerar PDF</strong>: prestação de contas completa do mês, pronta para guardar ou imprimir.</li>
+<li><strong>💬 WhatsApp</strong>: envia a prestação de contas como texto.</li>
+<li><strong>A− / A+</strong>: diminui ou aumenta a letra. O site lembra da sua escolha.</li>
+<li><strong>🖨️ Imprimir</strong>: imprime a tela em que você está.</li>
+<li><strong>🌙 Tema</strong>: alterna entre claro e escuro (bom para ler à noite).</li>
+</ul></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">📱 Usar como aplicativo no celular</span></summary>
+          <div class="manual-corpo">
+<p>O site pode ficar na tela inicial, como se fosse um app, sem precisar de loja de aplicativos.</p>
+<ul>
+<li><strong>Android (Chrome)</strong>: toque nos três pontinhos e em "Adicionar à tela inicial" (ou "Instalar app").</li>
+<li><strong>iPhone (Safari)</strong>: toque em Compartilhar (quadrado com seta) e em "Adicionar à Tela de Início".</li>
+</ul>
+<p>Sem internet, o site mostra a última cópia guardada no aparelho.</p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">🗄️ De onde vêm os dados (para quem administra)</span></summary>
+          <div class="manual-corpo">
+<p>Não há banco de dados: tudo vem de uma <strong>planilha Google</strong>. Atualizou a planilha, o site se atualiza sozinho em até 5 minutos (ou na hora, com o botão ↻). É como um mural que copia o que está escrito no caderno da administração.</p>
+<ul>
+<li><strong>Receitas AAAA</strong> (uma aba por ano, ex.: <em>Receitas 2026</em>): pagamentos por unidade e mês.</li>
+<li><strong>Despesas</strong>: gastos do condomínio.</li>
+<li><strong>Config</strong>: configurações gerais.</li>
+<li><strong>Comunicados</strong>: avisos que aparecem no Resumo.</li>
+<li><strong>Contatos</strong>: a agenda de prestadores.</li>
+<li><strong>FAQ</strong>: colunas <em>Pergunta, Resposta, Categoria, Ativo</em> (Ativo vazio ou TRUE = aparece; FALSE = esconde).</li>
+<li><strong>Pendencias</strong>: os serviços parados da tela Manutenções.</li>
+</ul>
+<p><strong>Dica:</strong> escreva as datas como texto, no formato DD/MM/AAAA (ex.: 05/03/2026).</p></div>
+        </details>
+      </div>
+      <div id="manual-vazio" class="card" style="display:none;text-align:center;color:var(--text-muted)">Nada encontrado. Tente outra palavra.</div>
+    </div>
+
     <!-- ════ GESTÃO ANTERIOR ════ -->
     <div class="tab-pane" id="tab-gestao-anterior">
       <div class="ga-banner" role="note">
@@ -845,5 +1021,6 @@
 <script defer src="carta-cobranca.js"></script>
 <script defer src="faq.js"></script>
 <script defer src="manutencoes.js"></script>
+<script defer src="manual.js"></script>
 </body>
 </html>

@@ -22,10 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Testar leitura direta pelo navegador (CORS)
-        run: |
-          curl -s -o /dev/null -D - -H "Origin: https://cesarazevedo.github.io" \
-            "https://api.trello.com/1/boards/89pMYl6c/lists?cards=open&fields=name" | grep -iE "^HTTP|access-control-allow-origin" || true
       - name: Baixar o quadro
         run: python3 .github/scripts/trello.py
       - name: Salvar se mudou

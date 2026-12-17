@@ -62,7 +62,10 @@ function tarefaColunaInfo(nome) {
   return { icone: '📝', classe: 'tf-afazer' };
 }
 
+let tarefasAtuais = null; // último quadro mostrado, usado na imagem
+
 function renderTarefas(dados) {
+  tarefasAtuais = dados;
   const box = document.getElementById('tarefas-quadro');
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const cartao = (c, feito) => {
@@ -110,3 +113,95 @@ document.querySelectorAll('[data-tab="tarefas"]').forEach(b => b.addEventListene
   if (Date.now() - tarefasCarregadoEm > 5 * 60 * 1000) carregarTarefas();
 }));
 if (location.hash.replace('#', '') === 'tarefas') carregarTarefas();
+
+// ── Imagem do painel (mesmo padrão dos outros "Compartilhar / Baixar imagem") ──
+// As colunas viram blocos, um embaixo do outro, para caber bem no celular.
+function tarefasCanvas(dados = tarefasAtuais) {
+  if (!dados || !(dados.listas || []).length) return null;
+  const W = 1080, P = 50, topo = 300, fam = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+  const fonte = 28, linAlt = 38, padV = 20, gap = 14, cabH = 70, vazioH = 60, txtW = W - 2 * P - 80;
+  const medir = document.createElement('canvas').getContext('2d');
+  medir.font = `600 ${fonte}px ${fam}`;
+  const quebrar = txt => {
+    const linhas = [''];
+    String(txt || '').split(/\s+/).filter(Boolean).forEach(w => {
+      const t = linhas[linhas.length - 1] ? linhas[linhas.length - 1] + ' ' + w : w;
+      if (medir.measureText(t).width > txtW && linhas[linhas.length - 1]) linhas.push(w); else linhas[linhas.length - 1] = t;
+    });
+    return linhas;
+  };
+  const corCol = { 'tf-afazer': '#a0aec0', 'tf-fazendo': '#d69e2e', 'tf-feito': '#38a169' };
+  const blocos = dados.listas.map(l => {
+    const info = tarefaColunaInfo(l.nome);
+    let itens = l.cartoes || [];
+    if (info.classe === 'tf-feito') itens = [...itens].sort((a, b) => String(b.mudou || '').localeCompare(String(a.mudou || '')));
+    const vis = info.classe === 'tf-feito' ? itens.slice(0, TAREFAS_FEITO_MAX) : itens;
+    const cards = vis.map(c => { const linhas = quebrar(c.titulo); return { linhas, h: linhas.length * linAlt + 2 * padV }; });
+    const resto = itens.length - vis.length;
+    const h = cabH + (cards.length ? cards.reduce((s, c) => s + c.h + gap, 0) : vazioH) + (resto > 0 ? 50 : 0) + 20;
+    return { nome: l.nome, info, total: itens.length, cards, resto, h };
+  });
+  const corpoH = blocos.reduce((s, b) => s + b.h + 24, 0);
+  const H = topo + corpoH + 110;
+
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, W, 240);
+  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 240);
+  anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
+  anTexto(ctx, 'Painel de Demandas', P, 156, { size: 56, peso: 700, cor: '#fff', maxW: W - 2 * P });
+  anTexto(ctx, 'o que está sendo feito no Bloco I', P, 206, { size: 26, cor: 'rgba(255,255,255,.85)' });
+
+  let y = topo - 30;
+  blocos.forEach(b => {
+    ctx.fillStyle = '#fff'; anRR(ctx, 30, y, W - 60, b.h, 20); ctx.fill();
+    ctx.fillStyle = corCol[b.info.classe]; anRR(ctx, 30, y, W - 60, 8, 4); ctx.fill();
+    anTexto(ctx, `${b.info.icone} ${b.nome}`, P, y + 56, { size: 34, peso: 700, maxW: W - 2 * P - 120 });
+    anTexto(ctx, String(b.total), W - P, y + 56, { size: 30, peso: 700, cor: '#4a5568', alinh: 'right' });
+    let cy = y + cabH + 4;
+    if (!b.cards.length) { anTexto(ctx, 'Nada aqui no momento.', P, cy + 36, { size: 26, cor: '#4a5568' }); }
+    b.cards.forEach(c => {
+      ctx.fillStyle = '#f0f4f8'; anRR(ctx, P, cy, W - 2 * P, c.h, 12); ctx.fill();
+      ctx.fillStyle = corCol[b.info.classe]; anRR(ctx, P, cy, 6, c.h, 3); ctx.fill();
+      c.linhas.forEach((ln, i) => anTexto(ctx, ln, P + 30, cy + padV + 29 + i * linAlt, { size: fonte, peso: 600 }));
+      cy += c.h + gap;
+    });
+    if (b.resto > 0) anTexto(ctx, `+ ${b.resto} já concluída${b.resto === 1 ? '' : 's'} antes`, P, cy + 30, { size: 24, cor: '#4a5568' });
+    y += b.h + 24;
+  });
+  anTexto(ctx, `Quadro público do Trello do condomínio · gerado em ${anDataHora()}`,
+    W / 2, H - 40, { size: 20, cor: '#4a5568', alinh: 'center', maxW: W - 2 * P });
+  return cv;
+}
+
+async function tarefasBlob() {
+  const cv = tarefasCanvas();
+  return cv ? new Promise(res => cv.toBlob(res, 'image/png')) : null;
+}
+
+async function tarefasBaixar() {
+  const blob = await tarefasBlob();
+  if (!blob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'painel-de-demandas.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function tarefasCompartilhar() {
+  const blob = await tarefasBlob();
+  if (!blob) return;
+  const file = new File([blob], 'painel-de-demandas.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Painel de Demandas' }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  tarefasBaixar();
+}
+
+document.getElementById('btn-tarefas-baixar')?.addEventListener('click', tarefasBaixar);
+document.getElementById('btn-tarefas-compartilhar')?.addEventListener('click', tarefasCompartilhar);

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T06:17:38Z",
+ "atualizado": "2026-12-17T06:25:09Z",
  "quadro": "https://trello.com/b/89pMYl6c/tarefas-do-bloco-i",
  "listas": [
   {
@@ -15,6 +15,15 @@
      "link": "https://trello.com/c/FUqJbSZI"
     },
     {
+     "titulo": "Revitalização das áreas comuns",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:23:26.351Z",
+     "link": "https://trello.com/c/RX0a7MdZ"
+    },
+    {
      "titulo": "Reforma da caixa d'água",
      "descricao": "",
      "prazo": null,
@@ -22,15 +31,6 @@
      "etiquetas": [],
      "mudou": "2026-12-17T06:14:23.908Z",
      "link": "https://trello.com/c/g45auiW4"
-    },
-    {
-     "titulo": "Revitalização do bloco",
-     "descricao": "",
-     "prazo": null,
-     "concluido": false,
-     "etiquetas": [],
-     "mudou": "2026-12-17T06:15:05.061Z",
-     "link": "https://trello.com/c/RX0a7MdZ"
     },
     {
      "titulo": "Reforma do quadro elétrico",

@@ -1,0 +1,13 @@
+{
+ "atualizado": "2026-12-17T06:20:00Z",
+ "quadro": "https://trello.com/b/89pMYl6c/tarefas-do-bloco-i",
+ "listas": [
+  {"nome": "A fazer", "cartoes": [
+   {"titulo": "Pintura e impermeabilização", "descricao": "", "prazo": null, "concluido": false, "etiquetas": [], "mudou": null, "link": null},
+   {"titulo": "Reforma da caixa d'água", "descricao": "", "prazo": null, "concluido": false, "etiquetas": [], "mudou": null, "link": null},
+   {"titulo": "Revitalização do bloco i", "descricao": "", "prazo": null, "concluido": false, "etiquetas": [], "mudou": null, "link": null}
+  ]},
+  {"nome": "Fazendo", "cartoes": []},
+  {"nome": "Feito", "cartoes": []}
+ ]
+}

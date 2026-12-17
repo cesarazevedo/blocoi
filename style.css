@@ -646,3 +646,25 @@
     #loading.erro #loading-error { display: block !important; text-align: center; padding: 0 24px; }
     #loading-error p { margin-bottom: 14px; }
     #btn-retry { background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font-size: 0.9rem; cursor: pointer; }
+
+    /* ── Tarefas do Síndico (Trello) ── */
+    .tf-quadro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; max-width: 1100px; }
+    .tf-coluna { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
+    .tf-afazer { border-top-color: #a0aec0; }
+    .tf-fazendo { border-top-color: #d69e2e; }
+    .tf-feito { border-top-color: #38a169; }
+    .tf-cabeca { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; color: var(--text); margin-bottom: 10px; }
+    .tf-conta { font-size: 0.8rem; background: var(--bg); color: var(--text-muted); border-radius: 999px; padding: 2px 9px; }
+    .tf-cartao { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .tf-feito .tf-cartao { opacity: 0.85; }
+    .tf-titulo { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+    .tf-desc { margin-top: 4px; font-size: 0.83rem; color: var(--text-muted); }
+    .tf-prazo { margin-top: 6px; font-size: 0.8rem; color: var(--text-muted); }
+    .tf-atrasado { color: #e53e3e; font-weight: 600; }
+    .tf-etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .tf-etiqueta { color: #fff; font-size: 0.7rem; font-weight: 600; border-radius: 4px; padding: 1px 7px; min-width: 28px; min-height: 8px; }
+    .tf-vazio { font-size: 0.83rem; color: var(--text-muted); padding: 4px 2px 8px; }
+    .tf-mais summary { cursor: pointer; font-size: 0.83rem; color: var(--text-muted); margin-bottom: 8px; }
+    .tf-rodape { margin-top: 12px; }
+    .tf-rodape a { color: var(--primary); }
+    @media (max-width: 900px) { .tf-quadro { grid-template-columns: 1fr; } }

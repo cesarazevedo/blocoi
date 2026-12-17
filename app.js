@@ -245,9 +245,9 @@ function renderDashboard() {
   renderDoughnut(despMes);
 }
 
-// ── Diagnóstico: autonomia do caixa + alertas ─────────────────
-// Autonomia = saldo em caixa ÷ despesas básicas mensais, Energia + 1 Limpeza (como "quantos
-// dias a gasolina do tanque dura"). Usa só meses fechados, antes do selecionado.
+// ── Diagnóstico: alertas do mês ─────────────────
+// O alerta de caixa baixo compara o saldo com as despesas básicas mensais (Energia + Limpeza).
+// Usa só meses fechados, antes do selecionado.
 function renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplCount) {
   const box = document.getElementById('diagnostico');
   if (!box) return;
@@ -272,21 +272,6 @@ function renderDiagnostico(saldoCaixa, recMes, totalDesp, mesJaVenceu, inadimplC
   const mediaEnergia = mediaCat('energia');
   const mediaLimpeza = mediaCat('limpeza');
   const mediaDesp = mediaEnergia + mediaLimpeza;
-  const elV = document.getElementById('diag-auto-valor');
-  if (mediaDesp <= 0) {
-    elV.textContent = '—'; elV.style.color = '';
-    set('diag-auto-sub', 'Sem lançamentos de Energia ou Limpeza para calcular.');
-  } else if (saldoCaixa <= 0) {
-    elV.textContent = '0 meses';
-    elV.style.color = '#e53e3e';
-  } else {
-    const meses = saldoCaixa / mediaDesp;
-    elV.textContent = (meses >= 10 ? Math.round(meses) : meses.toFixed(1).replace('.', ',')) + ' meses';
-    elV.style.color = meses < 2 ? '#e53e3e' : meses < 4 ? '#f7971e' : '#11998e';
-  }
-  if (mediaDesp > 0)
-    set('diag-auto-sub', `Caixa ${moeda(saldoCaixa)} ÷ despesas básicas ${moeda(mediaDesp)}/mês (Energia ${moeda(mediaEnergia)} + Limpeza ${moeda(mediaLimpeza)})`);
-
   const alertas = [];
   if (mediaDesp > 0 && saldoCaixa > 0 && saldoCaixa / mediaDesp < 2)
     alertas.push(['bad', `Caixa baixo: cobre menos de 2 meses das despesas básicas (Energia + Limpeza).`]);

@@ -102,6 +102,7 @@
     <button type="button" class="nav-btn" data-tab="obras"><span aria-hidden="true">🏗️</span> Simulação de Obras</button>
     <button type="button" class="nav-btn" data-tab="regimento"><span aria-hidden="true">📜</span> Regimento</button>
     <button type="button" class="nav-btn" data-tab="contatos"><span aria-hidden="true">📇</span> Contatos</button>
+    <button type="button" class="nav-btn" data-tab="tarefas"><span aria-hidden="true">📌</span> Tarefas do Síndico</button>
     <button type="button" class="nav-btn" data-tab="manutencoes"><span aria-hidden="true">🔧</span> Manutenções <span class="nav-badge" id="badge-manut" style="display:none"></span></button>
     <button type="button" class="nav-btn" data-tab="faq"><span aria-hidden="true">❓</span> Perguntas Frequentes</button>
     <div class="sidebar-sep"></div>
@@ -732,6 +733,16 @@
       <div id="manut-lista" class="manut-lista"></div>
     </div>
 
+    <!-- ════ TAREFAS DO SÍNDICO (Trello) ════ -->
+    <div class="tab-pane" id="tab-tarefas">
+      <div class="page-title">
+        <h2>📌 Tarefas do Síndico</h2>
+        <p>O que está sendo feito no Bloco I, puxado do quadro público do Trello (📝 a fazer · 🔨 fazendo · ✅ feito)</p>
+      </div>
+      <div id="tarefas-quadro" class="tf-quadro"><div class="card" style="text-align:center;color:var(--text-muted)">Carregando as tarefas…</div></div>
+      <p id="tarefas-rodape" class="manut-origem tf-rodape"></p>
+    </div>
+
     <div class="tab-pane" id="tab-faq">
       <div class="page-title">
         <h2 style="color:#dd6b20">❓ Perguntas Frequentes</h2>
@@ -861,6 +872,12 @@
           <summary><span class="faq-q">📇 Contatos</span></summary>
           <div class="manual-corpo">
 <p>A "agenda do prédio": profissionais e prestadores de serviço. Busque por nome, cargo ou empresa, ou filtre por categoria. <em>Exemplo: categoria "Elétrica" mostra só os eletricistas.</em></p></div>
+        </details>
+        <details class="faq-item manual-item">
+          <summary><span class="faq-q">📌 Tarefas do Síndico</span></summary>
+          <div class="manual-corpo">
+<p>Um mural com o que o síndico está tocando, em três colunas: <strong>📝 A fazer</strong>, <strong>🔨 Fazendo</strong> e <strong>✅ Feito</strong>. Os cartões vêm do quadro público do Trello; quando o síndico move um cartão lá, a tela muda aqui. <em>Exemplo: "Reforma da caixa d'água" passa de A fazer para Fazendo quando a obra começa.</em></p>
+<p>Se o Trello não responder na hora, o site mostra a última cópia, que é atualizada sozinha a cada 30 minutos.</p></div>
         </details>
         <details class="faq-item manual-item">
           <summary><span class="faq-q">🔧 Manutenções</span></summary>
@@ -1022,6 +1039,7 @@
 <script defer src="carta-cobranca.js"></script>
 <script defer src="faq.js"></script>
 <script defer src="manutencoes.js"></script>
+<script defer src="tarefas.js"></script>
 <script defer src="manual.js"></script>
 </body>
 </html>

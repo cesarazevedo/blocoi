@@ -1,0 +1,82 @@
+{
+ "atualizado": "2026-12-17T06:17:38Z",
+ "quadro": "https://trello.com/b/89pMYl6c/tarefas-do-bloco-i",
+ "listas": [
+  {
+   "nome": "A fazer",
+   "cartoes": [
+    {
+     "titulo": "Pintura e impermeabilização",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:14:38.435Z",
+     "link": "https://trello.com/c/FUqJbSZI"
+    },
+    {
+     "titulo": "Reforma da caixa d'água",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:14:23.908Z",
+     "link": "https://trello.com/c/g45auiW4"
+    },
+    {
+     "titulo": "Revitalização do bloco",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:15:05.061Z",
+     "link": "https://trello.com/c/RX0a7MdZ"
+    },
+    {
+     "titulo": "Reforma do quadro elétrico",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:15:18.089Z",
+     "link": "https://trello.com/c/pYiNqm0n"
+    },
+    {
+     "titulo": "Recuperação do interfone",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:15:27.846Z",
+     "link": "https://trello.com/c/UoVYnxdJ"
+    },
+    {
+     "titulo": "Reforma do telhado",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:15:36.909Z",
+     "link": "https://trello.com/c/NPZVhqPs"
+    },
+    {
+     "titulo": "Concertina do muro",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:15:44.910Z",
+     "link": "https://trello.com/c/K32HpaJ5"
+    }
+   ]
+  },
+  {
+   "nome": "Fazendo",
+   "cartoes": []
+  },
+  {
+   "nome": "Feito",
+   "cartoes": []
+  }
+ ]
+}

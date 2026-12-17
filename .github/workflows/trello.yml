@@ -1,4 +1,4 @@
-# Copia as tarefas do quadro público do Trello para tarefas.json (tela "Tarefas do Síndico").
+# Copia as tarefas do quadro público do Trello para tarefas.json (tela "Painel de Demandas").
 # Roda sozinho a cada 30 minutos; dá para rodar na hora em Actions > Tarefas do Trello > Run workflow.
 name: Tarefas do Trello
 

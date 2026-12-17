@@ -103,9 +103,8 @@ function renderTarefas(dados) {
   }).join('');
   const quando = dados.atualizado ? new Date(dados.atualizado) : null;
   const rodape = document.getElementById('tarefas-rodape');
-  if (rodape) rodape.innerHTML = (dados.aoVivo ? 'Atualizado agora, direto do Trello' :
-      quando && !isNaN(quando) ? `Atualizado em ${quando.toLocaleDateString('pt-BR')} às ${quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : '') +
-    ` · <a href="${TRELLO_URL}" target="_blank" rel="noopener">Ver o quadro no Trello</a>`;
+  if (rodape) rodape.innerHTML = (dados.aoVivo ? 'Atualizado agora' :
+      quando && !isNaN(quando) ? `Atualizado em ${quando.toLocaleDateString('pt-BR')} às ${quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : '');
 }
 
 // Carrega ao abrir a tela (e de novo se passaram 5 minutos)
@@ -172,7 +171,7 @@ function tarefasCanvas(dados = tarefasAtuais) {
     if (b.resto > 0) anTexto(ctx, `+ ${b.resto} já concluída${b.resto === 1 ? '' : 's'} antes`, P, cy + 30, { size: 24, cor: '#4a5568' });
     y += b.h + 24;
   });
-  anTexto(ctx, `Quadro público do Trello do condomínio · gerado em ${anDataHora()}`,
+  anTexto(ctx, `Painel de Demandas do Bloco I · gerado em ${anDataHora()}`,
     W / 2, H - 40, { size: 20, cor: '#4a5568', alinh: 'center', maxW: W - 2 * P });
   return cv;
 }

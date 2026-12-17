@@ -1,5 +1,5 @@
-// ── Tarefas do Síndico (quadro público do Trello) ─────────────
-// Funciona como um mural: o síndico move os cartões no Trello
+// ── Painel de Demandas (quadro público do Trello) ─────────────
+// Funciona como um mural: os cartões mudam de coluna no Trello
 // (A fazer → Fazendo → Feito) e esta tela mostra igual.
 // 1º lê o Trello direto (quadro público, sem chave); se não der, lê tarefas.json,
 // a cópia que o GitHub atualiza sozinho a cada 30 minutos

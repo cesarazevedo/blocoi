@@ -1,10 +1,19 @@
 {
- "atualizado": "2026-12-17T06:25:09Z",
+ "atualizado": "2026-12-17T13:40:02Z",
  "quadro": "https://trello.com/b/89pMYl6c/tarefas-do-bloco-i",
  "listas": [
   {
    "nome": "A fazer",
    "cartoes": [
+    {
+     "titulo": "Reforma da caixa d'água",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-17T06:25:28.864Z",
+     "link": "https://trello.com/c/g45auiW4"
+    },
     {
      "titulo": "Pintura e impermeabilização",
      "descricao": "",
@@ -22,15 +31,6 @@
      "etiquetas": [],
      "mudou": "2026-12-17T06:23:26.351Z",
      "link": "https://trello.com/c/RX0a7MdZ"
-    },
-    {
-     "titulo": "Reforma da caixa d'água",
-     "descricao": "",
-     "prazo": null,
-     "concluido": false,
-     "etiquetas": [],
-     "mudou": "2026-12-17T06:14:23.908Z",
-     "link": "https://trello.com/c/g45auiW4"
     },
     {
      "titulo": "Reforma do quadro elétrico",

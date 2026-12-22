@@ -668,13 +668,14 @@
     .tf-rodape a { color: var(--primary); }
     @media (max-width: 900px) { .tf-quadro { grid-template-columns: 1fr; } }
 
-/* ── Visual do Resumo das Finanças (só na tela; a impressão segue o estilo simples) ── */
+/* ── Visual do site: cartões, cantos e destaques (só na tela; a impressão segue o estilo simples) ── */
 @media screen {
-  #tab-dashboard { --radius: 18px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px -8px rgba(16,24,40,.12); max-width: 1280px; margin: 0 auto; }
-  [data-theme="dark"] #tab-dashboard { --shadow: 0 8px 24px -8px rgba(0,0,0,.55); }
-  #tab-dashboard .page-title h2 { font-size: 1.7rem; letter-spacing: -.02em; }
-  #tab-dashboard .card { padding: 22px; }
-  #tab-dashboard .card-title { font-size: .95rem; }
+  .content { --radius: 18px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px -8px rgba(16,24,40,.12); }
+  .tab-pane { max-width: 1280px; margin: 0 auto; }
+  [data-theme="dark"] .content { --shadow: 0 8px 24px -8px rgba(0,0,0,.55); }
+  .content .page-title h2 { font-size: 1.7rem; letter-spacing: -.02em; }
+  .content .card { padding: 22px; }
+  .content .card-title { font-size: .95rem; }
 
   #caixa-card {
     position: relative; overflow: hidden; border-radius: 24px; padding: 30px 34px; margin-bottom: 18px;
@@ -692,21 +693,23 @@
   #caixa-card .caixa-item { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 16px 18px; min-width: 150px; }
   #caixa-card .caixa-item-value { font-size: 1.15rem; white-space: nowrap; }
 
-  #tab-dashboard .kpi-row, #tab-dashboard .charts-row, #tab-dashboard .insights-row, #tab-dashboard .bottom-row { gap: 18px; margin-bottom: 18px; }
-  #tab-dashboard .kpi-card { border-radius: 20px; padding: 20px; transition: transform .2s;
+  .content .kpi-row, #tab-dashboard .charts-row, #tab-dashboard .insights-row, #tab-dashboard .bottom-row { gap: 18px; margin-bottom: 18px; }
+  .content .kpi-card { border-radius: 20px; padding: 20px; transition: transform .2s;
     background: var(--surface);
     background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface) 65%); }
-  #tab-dashboard .kpi-card:hover { transform: translateY(-3px); }
-  #tab-dashboard .kpi-card::before { display: none; }
-  #tab-dashboard .kpi-icon { position: static; transform: none; opacity: 1; width: 42px; height: 42px; border-radius: 13px;
+  .content .kpi-card:hover { transform: translateY(-3px); }
+  .content .kpi-card::before { display: none; }
+  .content .kpi-icon { position: static; transform: none; opacity: 1; width: 42px; height: 42px; border-radius: 13px;
     display: flex; align-items: center; justify-content: center; font-size: 1.15rem; margin-bottom: 14px;
     background: color-mix(in srgb, var(--accent) 18%, transparent); }
-  #tab-dashboard .kpi-value { font-size: 1.75rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .content .kpi-value { font-size: 1.75rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
+  .content .tf-cartao, .content .insight, .content .comm-card { border-radius: 12px; }
   #tab-dashboard .diag-card { border-radius: 16px; margin-bottom: 18px; }
   #tab-dashboard > .card { margin-bottom: 18px !important; }
   #tab-dashboard .insights-row { grid-template-columns: repeat(2, 1fr); }
   #tab-dashboard .bottom-row > .card { min-width: 0; }
+  #tab-dre .card { margin-bottom: 18px; }
   #tab-dashboard .progress-track { height: 10px; }
   #tab-dashboard #chart-doughnut { max-height: 340px; }
 }
@@ -719,8 +722,8 @@
   #caixa-card .caixa-value { font-size: 2.3rem; }
   #caixa-card .caixa-right { flex-direction: column; gap: 8px; width: 100%; }
   #caixa-card .caixa-item { flex-direction: row; justify-content: space-between; align-items: center; padding: 11px 14px; }
-  #tab-dashboard .card { padding: 16px; }
-  #tab-dashboard .kpi-row { gap: 12px; }
-  #tab-dashboard .kpi-card { padding: 14px; }
-  #tab-dashboard .kpi-value { font-size: 1.2rem; }
+  .content .card { padding: 16px; }
+  .content .kpi-row { gap: 12px; }
+  .content .kpi-card { padding: 14px; }
+  .content .kpi-value { font-size: 1.2rem; }
 }

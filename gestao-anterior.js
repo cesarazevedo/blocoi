@@ -280,21 +280,25 @@ function gaRenderResumo() {
   };
   document.getElementById('ga-kpis').innerHTML = `
     <div class="kpi-card" style="--accent:var(--c-anterior)">
+      <div class="kpi-icon" aria-hidden="true">🏦</div>
       <div class="kpi-label">Saldo da gestão anterior</div>
       <div class="kpi-value">${moeda(totRec - totDesp)}</div>
       <div class="kpi-sub">saldo ao final do período (já com a correção de ${moeda(g.correcao)})</div>
     </div>
     <div class="kpi-card" style="--accent:var(--c-receitas)">
+      <div class="kpi-icon" aria-hidden="true">⬆️</div>
       <div class="kpi-label">Receitas no período</div>
       <div class="kpi-value">${moeda(totRec - g.saldoInicial)}</div>
       <div class="kpi-sub">${g.periodo}</div>
     </div>
     <div class="kpi-card" style="--accent:var(--c-despesas)">
+      <div class="kpi-icon" aria-hidden="true">⬇️</div>
       <div class="kpi-label">Despesas no período</div>
       <div class="kpi-value">${moeda(totDesp)}</div>
       <div class="kpi-sub">${g.periodo}</div>
     </div>
     <div class="kpi-card" style="--accent:var(--c-inadimplencia)">
+      <div class="kpi-icon" aria-hidden="true">⚠️</div>
       <div class="kpi-label">Débitos em aberto</div>
       <div class="kpi-value">${moeda(deb.total)}</div>
       <div class="kpi-sub">${deb.linhas.length} unidades com débitos</div>

@@ -1281,6 +1281,7 @@ function renderDRE() {
       ]
     },
     options: {
+      ...(window.innerWidth <= 640 ? { aspectRatio: 1.2 } : {}),
       responsive: true,
       plugins: {
         legend: { labels: { color: tColor(), font: { size: 11 } } },
@@ -1527,6 +1528,7 @@ function obrasRenderChart(sobraMensal) {
       ]
     },
     options: {
+      ...(window.innerWidth <= 640 ? { aspectRatio: 1.2 } : {}),
       responsive: true,
       plugins: {
         legend: { labels: { color: tColor(), font: { size: 11 } } },
@@ -1648,7 +1650,8 @@ function gerarPDFObras() {
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...C.dark);
     doc.text('Evolucao do Saldo Acumulado', mg, y); y += 4;
     const imgData = chartCanvas.toDataURL('image/png', 1.0);
-    doc.addImage(imgData, 'PNG', mg, y, cw, 55); y += 59;
+    const chartW = Math.min(cw, 55 * chartCanvas.width / chartCanvas.height); // sem esticar
+    doc.addImage(imgData, 'PNG', mg + (cw - chartW) / 2, y, chartW, 55); y += 59;
   }
 
   // ── Página 2: Lista de obras ──
@@ -2475,7 +2478,9 @@ function gerarPDFDRE() {
     y += 4;
     const imgData = chartCanvas.toDataURL('image/png', 1.0);
     const chartH = 55;
-    doc.addImage(imgData, 'PNG', mg, y, cw, chartH);
+    // Mantém a proporção do gráfico (no celular ele é mais alto), sem esticar no PDF
+    const chartW = Math.min(cw, chartH * chartCanvas.width / chartCanvas.height);
+    doc.addImage(imgData, 'PNG', mg + (cw - chartW) / 2, y, chartW, chartH);
     y += chartH + 4;
   }
 

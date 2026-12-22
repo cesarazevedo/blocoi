@@ -710,6 +710,8 @@ function renderBarChart() {
     },
     options: {
       responsive: true,
+      // No celular o gráfico fica mais alto, para não sair achatado
+      ...(window.innerWidth <= 640 ? { aspectRatio: 1.1 } : {}),
       plugins: {
         legend: { labels: { color: tColor(), font: { size: 11 } } },
         zeroLine: {}

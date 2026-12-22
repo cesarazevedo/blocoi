@@ -147,11 +147,6 @@
         </div>
       </div>
 
-      <!-- Diagnóstico: alertas -->
-      <div id="diagnostico" class="diag-card" style="display:none">
-        <div class="diag-alertas" id="diag-alertas"></div>
-      </div>
-
       <div class="kpi-row">
         <div class="kpi-card" style="--accent:var(--c-receitas)">
           <div class="kpi-icon">⬆️</div>
@@ -179,6 +174,25 @@
         </div>
       </div>
 
+      <!-- Diagnóstico: alertas -->
+      <div id="diagnostico" class="diag-card" style="display:none">
+        <div class="diag-alertas" id="diag-alertas"></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="card">
+          <div class="card-title">Receitas vs Despesas <span id="chart-bar-label">por mês</span></div>
+          <canvas id="chart-bar" height="90"></canvas>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="btn-icon resumo-btn" id="btn-bar-compartilhar">📤 Compartilhar</button>
+            <button type="button" class="btn-icon resumo-btn" id="btn-bar-baixar">⬇️ Baixar imagem</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Despesas por Categoria <span id="chart-donut-label">—</span></div>
+          <canvas id="chart-doughnut" height="140"></canvas>
+        </div>
+      </div>
       <div class="card" style="margin-bottom:16px">
         <div class="card-title">Média Semestral por Categoria <span id="semestral-periodo">—</span></div>
         <div id="semestral-cards" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"></div>
@@ -214,20 +228,6 @@
         </div>
       </div>
 
-      <div class="charts-row">
-        <div class="card">
-          <div class="card-title">Receitas vs Despesas <span id="chart-bar-label">por mês</span></div>
-          <canvas id="chart-bar" height="90"></canvas>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-            <button type="button" class="btn-icon resumo-btn" id="btn-bar-compartilhar">📤 Compartilhar</button>
-            <button type="button" class="btn-icon resumo-btn" id="btn-bar-baixar">⬇️ Baixar imagem</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">Despesas por Categoria <span id="chart-donut-label">—</span></div>
-          <canvas id="chart-doughnut" height="140"></canvas>
-        </div>
-      </div>
       <div class="bottom-row">
         <div class="card">
           <div class="card-title">Últimos Lançamentos</div>
@@ -791,7 +791,7 @@
 <p>É a "capa" do site: a foto rápida das finanças do mês escolhido.</p>
 <ul>
 <li><strong>Saldo em Caixa</strong>: o dinheiro que o condomínio tem guardado agora (tudo que entrou menos tudo que saiu). É como o saldo da conta bancária.</li>
-<li><strong>Alertas</strong>: logo abaixo do saldo, avisam quando algo merece atenção.</li>
+<li><strong>Alertas</strong>: logo abaixo dos cartões do mês, avisam quando algo merece atenção.</li>
 <li><strong>Receitas, Despesas, Saldo e Inadimplência do mês</strong>: quatro cartões com o essencial.</li>
 <li><strong>Média semestral</strong>: quanto se gasta por mês, em média, em cada tipo de despesa nos últimos seis meses.</li>
 <li><strong>Adimplência</strong>: o "velocímetro" de quantos moradores pagaram em dia.</li>

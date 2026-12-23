@@ -727,3 +727,10 @@
   .content .kpi-card { padding: 14px; }
   .content .kpi-value { font-size: 1.2rem; }
 }
+
+/* ── Botões de compartilhar nos quadros de dados ── */
+.cp-acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.cp-acoes .cp-btn { padding: 8px 12px !important; font-size: .8rem !important; }
+.kpi-row + .cp-acoes, .manut-lista + .cp-acoes { margin: -6px 0 18px; }
+#caixa-card .cp-btn { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
+@media print { .cp-acoes { display: none !important; } }

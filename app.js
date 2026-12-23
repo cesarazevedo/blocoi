@@ -751,22 +751,7 @@ function renderBarChart() {
 // Monta uma imagem do gráfico "Receitas vs Despesas" (com fundo, título e rodapé)
 async function barChartBlob() {
   if (!barChart) return null;
-  const src = barChart.canvas;
-  const escuro = isDark();
-  const bg = escuro ? '#1a1d2e' : '#ffffff';
-  const fg = escuro ? '#e2e8f0' : '#2d3748';
-  const mudo = escuro ? '#a0aec0' : '#718096';
-  const pad = 32, topo = 70, rodape = 44;
-  const cv = document.createElement('canvas');
-  cv.width = src.width + pad * 2;
-  cv.height = src.height + topo + rodape;
-  const c = cv.getContext('2d');
-  c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height);
-  c.fillStyle = fg; c.font = 'bold 28px sans-serif'; c.textBaseline = 'middle';
-  c.fillText(`Receitas vs Despesas · ${anoSel}`, pad, 36);
-  c.drawImage(src, pad, topo);
-  c.fillStyle = mudo; c.font = '18px sans-serif';
-  c.fillText('Controle Condominial', pad, cv.height - 22);
+  const cv = anImagemGrafico(barChart.canvas, 'Receitas vs Despesas', `mês a mês em ${anoSel}`);
   return new Promise(res => cv.toBlob(res, 'image/png'));
 }
 
@@ -871,28 +856,9 @@ function renderGaugeAdimplencia() {
 // Imagem do gráfico "Tendência de Inadimplência" (com fundo, título e rodapé)
 async function inadTendBlob() {
   if (!inadTendChart) return null;
-  const src = inadTendChart.canvas;
-  const escuro = isDark();
-  const bg = escuro ? '#1a1d2e' : '#ffffff';
-  const fg = escuro ? '#e2e8f0' : '#2d3748';
-  const mudo = escuro ? '#a0aec0' : '#718096';
-  const pad = 32, topo = 70, rodape = 44;
-  const cv = document.createElement('canvas');
-  cv.width = src.width + pad * 2;
-  cv.height = src.height + topo + rodape;
-  const c = cv.getContext('2d');
-  c.fillStyle = bg; c.fillRect(0, 0, cv.width, cv.height);
-  c.fillStyle = fg; c.font = 'bold 28px sans-serif'; c.textBaseline = 'middle';
-  c.fillText(`Tendência de Inadimplência · ${anoSel}`, pad, 36);
-  const badgeEl = document.getElementById('inad-trend-badge');
-  if (badgeEl && badgeEl.textContent !== '—') {
-    c.fillStyle = badgeEl.style.color || mudo; c.font = 'bold 22px sans-serif'; c.textAlign = 'right';
-    c.fillText(badgeEl.textContent, cv.width - pad, 36);
-    c.textAlign = 'left';
-  }
-  c.drawImage(src, pad, topo);
-  c.fillStyle = mudo; c.font = '18px sans-serif';
-  c.fillText('Controle Condominial', pad, cv.height - 22);
+  const badge = document.getElementById('inad-trend-badge')?.textContent;
+  const cv = anImagemGrafico(inadTendChart.canvas, 'Tendência de Inadimplência',
+    badge && badge !== '—' ? `${anoSel} · ${badge}` : `${anoSel}`);
   return new Promise(res => cv.toBlob(res, 'image/png'));
 }
 

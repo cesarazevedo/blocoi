@@ -72,12 +72,7 @@ function obrasRelRender() {
   const ctx = cv.getContext('2d');
   const verde = '#11998e', verm = '#e53e5c', cinza = '#4a5568', roxo = '#667eea';
 
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-
-  // cabeçalho
-  const g = ctx.createLinearGradient(0, 0, W, 260);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 260);
+  anFundo(ctx, W, H, 260);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 90, { size: 28, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, 'Simulação de Obras', P, 170, { size: 66, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, 'Planejamento para os moradores', P, 222, { size: 28, cor: 'rgba(255,255,255,.85)' });
@@ -91,15 +86,15 @@ function obrasRelRender() {
     ['RESERVA INICIAL', d.reserva, 'saldo em caixa', verde]
   ].forEach(([rot, val, sub, cor], i) => {
     const x = P + (i % 2) * (tw + 24), y = 300 + Math.floor(i / 2) * 170;
-    ctx.fillStyle = '#fff'; anRR(ctx, x, y, tw, 146, 24); ctx.fill();
-    ctx.fillStyle = cor; anRR(ctx, x, y, 10, 146, 5); ctx.fill();
-    anTexto(ctx, rot, x + 34, y + 44, { size: 22, peso: 700, cor: cinza, maxW: tw - 60 });
+    anCartao(ctx, x, y, tw, 146, 28, cor);
+    anIcone(ctx, ['💵', '💸', '🧮', '🏦'][i], x + tw - 70, y + 18, cor);
+    anTexto(ctx, rot, x + 34, y + 44, { size: 22, peso: 700, cor: cinza, maxW: tw - 120 });
     anTexto(ctx, moeda(val), x + 34, y + 95, { size: 44, peso: 700, cor, maxW: tw - 60 });
     anTexto(ctx, sub, x + 34, y + 129, { size: 20, cor: cinza, maxW: tw - 60 });
   });
 
   // total + tempo
-  ctx.fillStyle = '#fff'; anRR(ctx, P, 650, W - 2 * P, 150, 24); ctx.fill();
+  anCartao(ctx, P, 650, W - 2 * P, 150);
   const meio = W / 2;
   anTexto(ctx, 'TOTAL DAS OBRAS', P + 40, 702, { size: 24, peso: 700, cor: cinza });
   anTexto(ctx, moeda(d.total), P + 40, 770, { size: 52, peso: 700, cor: '#1a202c', maxW: meio - P - 60 });
@@ -109,7 +104,7 @@ function obrasRelRender() {
 
   // lista de obras
   const yc = 830;
-  ctx.fillStyle = '#fff'; anRR(ctx, P, yc, W - 2 * P, cardObrasH, 24); ctx.fill();
+  anCartao(ctx, P, yc, W - 2 * P, cardObrasH);
   anTexto(ctx, 'OBRAS PLANEJADAS', P + 40, yc + 60, { size: 26, peso: 700, cor: cinza });
   if (d.linhas.length === 0) {
     anTexto(ctx, 'Nenhuma obra cadastrada', P + 40, yc + 150, { size: 32, cor: cinza });

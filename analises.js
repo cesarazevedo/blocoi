@@ -103,16 +103,13 @@ function anHeatmapCanvas() {
   const cinza = '#4a5568';
   const cor = p => `hsl(${Math.round(p * 1.2)}, 58%, 36%)`;
 
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, 0, W, 240);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 240);
+  anFundo(ctx, W, H, 240);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, 'Mapa de calor da adimplência', P, 156, { size: 56, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, '% de pagamentos em dia, por mês e ano', P, 206, { size: 26, cor: 'rgba(255,255,255,.85)' });
 
   // fundo branco do cartão
-  ctx.fillStyle = '#fff'; anRR(ctx, 30, tabY - 20, W - 60, H - tabY - 160, 24); ctx.fill();
+  anCartao(ctx, 30, tabY - 20, W - 60, H - tabY - 160);
 
   const x0 = P + rotW;
   const xCol = i => x0 + i * (colW + gap);
@@ -205,17 +202,14 @@ function recCompCanvas() {
   const filStatus = document.getElementById('fil-rec-status').value;
   const nomeSt = { pago: 'pagos', aberto: 'em aberto', isento: 'isentos' };
 
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, 0, W, 240);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 240);
+  anFundo(ctx, W, H, 240);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, `Receitas ${grade ? anoSel : MESES_FULL[filMes] + '/' + anoSel}`, P, 156, { size: 56, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, grade ? `Arrecadação por unidade e mês${filStatus ? ' · só ' + nomeSt[filStatus] : ''} · valores em R$`
                      : `Arrecadação por unidade${filStatus ? ' · só ' + nomeSt[filStatus] : ''}`,
     P, 206, { size: 26, cor: 'rgba(255,255,255,.85)', maxW: W - 2 * P });
 
-  ctx.fillStyle = '#fff'; anRR(ctx, 30, tabY - 20, W - 60, H - tabY - 100, 24); ctx.fill();
+  anCartao(ctx, 30, tabY - 20, W - 60, H - tabY - 100);
 
   const sem = v => moeda(v).replace(/^R\$\s*/, '');
   const caixa = (txt, x, y, w, fundo, corTxt, opc = {}) => {
@@ -447,15 +441,12 @@ function anInsightsCanvas(lista = anInsightsAtuais, titulo = 'Insights automáti
   const cinza = '#4a5568';
   const cores = { good: ['#f0fff4', '#38a169'], warn: ['#fffaf0', '#dd6b20'], info: ['#ebf4ff', '#667eea'] };
 
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, 0, W, 240);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 240);
+  anFundo(ctx, W, H, 240);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, titulo, P, 156, { size: 56, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, sub, P, 206, { size: 26, cor: 'rgba(255,255,255,.85)' });
 
-  ctx.fillStyle = '#fff'; anRR(ctx, 30, tabY - 20, W - 60, cardH + 20, 24); ctx.fill();
+  anCartao(ctx, 30, tabY - 20, W - 60, cardH + 20);
 
   let y = tabY + 10;
   itens.forEach(i => {
@@ -624,15 +615,12 @@ function anCatCanvas() {
   const ctx = cv.getContext('2d');
   const cinza = '#4a5568';
 
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, 0, W, 240);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 240);
+  anFundo(ctx, W, H, 240);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, 'Gastos por categoria', P, 156, { size: 56, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, 'ao longo dos últimos 12 meses', P, 206, { size: 26, cor: 'rgba(255,255,255,.85)' });
 
-  ctx.fillStyle = '#fff'; anRR(ctx, 30, tabY - 20, W - 60, cardH + 20, 24); ctx.fill();
+  anCartao(ctx, 30, tabY - 20, W - 60, cardH + 20);
 
   // área do gráfico
   const gx0 = P + 130, gx1 = W - P - 20, gy0 = tabY + 20, gy1 = tabY + 470;
@@ -799,6 +787,62 @@ async function anForaCompartilhar() {
 document.getElementById('btn-fora-baixar')?.addEventListener('click', anForaBaixar);
 document.getElementById('btn-fora-compartilhar')?.addEventListener('click', anForaCompartilhar);
 
+// ── Molde das imagens para compartilhar (mesmo visual do site) ──
+function anFundo(ctx, W, H, topo = 240) {
+  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, topo - 36);
+  ctx.arcTo(W, topo, W - 36, topo, 36); ctx.lineTo(36, topo);
+  ctx.arcTo(0, topo, 0, topo - 36, 36); ctx.closePath(); ctx.clip();
+  const g = ctx.createLinearGradient(0, 0, W, topo);
+  g.addColorStop(0, '#1e1b4b'); g.addColorStop(.55, '#4338ca'); g.addColorStop(1, '#7c3aed');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, topo);
+  const luz = ctx.createRadialGradient(W * .9, 0, 0, W * .9, 0, W * .5);
+  luz.addColorStop(0, 'rgba(94,234,212,.35)'); luz.addColorStop(1, 'rgba(94,234,212,0)');
+  ctx.fillStyle = luz; ctx.fillRect(0, 0, W, topo);
+  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 46;
+  ctx.beginPath(); ctx.arc(W - 40, topo + 20, 150, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+// Cartão com sombra suave; com "cor", ganha o leve degradê dos cartões do site
+function anCartao(ctx, x, y, w, h, r = 28, cor) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(16,24,40,.12)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
+  ctx.fillStyle = '#fff'; anRR(ctx, x, y, w, h, r); ctx.fill();
+  ctx.restore();
+  if (cor) {
+    const g = ctx.createLinearGradient(x, y, x + w * .5, y + h);
+    g.addColorStop(0, cor + '26'); g.addColorStop(.8, cor + '00');
+    ctx.fillStyle = g; anRR(ctx, x, y, w, h, r); ctx.fill();
+  }
+}
+
+function anIcone(ctx, ico, x, y, cor, lado = 52) {
+  ctx.fillStyle = cor + '30'; anRR(ctx, x, y, lado, lado, lado * .3); ctx.fill();
+  anTexto(ctx, ico, x + lado / 2, y + lado * .68, { size: Math.round(lado * .5), alinh: 'center' });
+}
+
+// Imagem de um gráfico da tela, dentro do molde
+function anImagemGrafico(src, titulo, selo) {
+  const W = 1080, P = 50, topo = 240, escuro = isDark();
+  const larg = W - 2 * P - 40, alt = Math.round(larg * src.height / src.width);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = topo + 30 + alt + 40 + 90;
+  const ctx = cv.getContext('2d');
+  anFundo(ctx, W, cv.height, topo);
+  anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
+  anTexto(ctx, titulo, P, 156, { size: 52, peso: 700, cor: '#fff', maxW: W - 2 * P });
+  if (selo) anTexto(ctx, selo, P, 206, { size: 26, cor: 'rgba(255,255,255,.85)' });
+  anCartao(ctx, 30, topo + 30, W - 60, alt + 40);
+  if (escuro) { ctx.fillStyle = '#1a1d27'; anRR(ctx, 30, topo + 30, W - 60, alt + 40, 28); ctx.fill(); }
+  ctx.drawImage(src, P + 20, topo + 50, larg, alt);
+  anTexto(ctx, `Valores da planilha de transparência do condomínio · gerado em ${anDataHora()}`,
+    W / 2, cv.height - 30, { size: 20, cor: '#4a5568', alinh: 'center', maxW: W - 2 * P });
+  return cv;
+}
+
 // ── 6) Cartão "Resumo do mês" para compartilhar ───────────────
 function anRR(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -857,36 +901,30 @@ function renderResumoCompartilhar() {
 
   anRenderResumoTexto();
 
-  // fundo
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-
-  // cabeçalho
-  const g = ctx.createLinearGradient(0, 0, W, 260);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 260);
+  // topo com o saldo em destaque
+  anFundo(ctx, W, H, 560);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 90, { size: 28, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, `Resumo de ${mesLabel}`, P, 170, { size: 66, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, 'Prestação de contas para os moradores', P, 222, { size: 28, cor: 'rgba(255,255,255,.85)' });
-
-  // saldo em caixa
-  ctx.fillStyle = '#fff'; anRR(ctx, P, 300, W - 2 * P, 250, 24); ctx.fill();
-  anTexto(ctx, 'SALDO EM CAIXA', P + 40, 362, { size: 26, peso: 700, cor: cinza });
-  anTexto(ctx, moeda(caixa), P + 40, 460, { size: 88, peso: 700, cor: caixa >= 0 ? verde : verm, maxW: W - 2 * P - 80 });
-  anTexto(ctx, `acumulado de Jan a ${MESES[mesSel]}/${anoSel}`, P + 40, 518, { size: 26, cor: cinza });
+  ctx.fillStyle = 'rgba(255,255,255,.12)'; anRR(ctx, P, 275, W - 2 * P, 245, 28); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2; ctx.stroke();
+  anTexto(ctx, 'SALDO EM CAIXA', P + 40, 337, { size: 26, peso: 700, cor: 'rgba(255,255,255,.85)' });
+  anTexto(ctx, moeda(caixa), P + 40, 440, { size: 96, peso: 700, cor: caixa >= 0 ? '#fff' : '#fecaca', maxW: W - 2 * P - 80 });
+  anTexto(ctx, `acumulado de Jan a ${MESES[mesSel]}/${anoSel}`, P + 40, 492, { size: 26, cor: 'rgba(255,255,255,.85)' });
 
   // três quadros
   const tw = (W - 2 * P - 2 * 24) / 3;
-  [['ARRECADADO', recMes, verde], ['GASTOS', totalDesp, '#f7971e'], ['SALDO DO MÊS', saldoMes, saldoMes >= 0 ? verde : verm]]
-    .forEach(([rot, val, cor], i) => {
+  [['⬆️', 'ARRECADADO', recMes, verde], ['⬇️', 'GASTOS', totalDesp, '#f7971e'], ['💰', 'SALDO DO MÊS', saldoMes, saldoMes >= 0 ? verde : verm]]
+    .forEach(([ico, rot, val, cor], i) => {
       const x = P + i * (tw + 24);
-      ctx.fillStyle = '#fff'; anRR(ctx, x, 580, tw, 190, 24); ctx.fill();
-      ctx.fillStyle = cor; anRR(ctx, x, 580, 10, 190, 5); ctx.fill();
-      anTexto(ctx, rot, x + 34, 640, { size: 22, peso: 700, cor: cinza, maxW: tw - 50 });
-      anTexto(ctx, moeda(val), x + 34, 716, { size: 38, peso: 700, cor, maxW: tw - 50 });
+      anCartao(ctx, x, 590, tw, 190, 28, cor);
+      anIcone(ctx, ico, x + 24, 608, cor);
+      anTexto(ctx, rot, x + 24, 694, { size: 21, peso: 700, cor: cinza, maxW: tw - 40 });
+      anTexto(ctx, moeda(val), x + 24, 748, { size: 40, peso: 700, cor, maxW: tw - 40 });
     });
 
   // adimplência
-  ctx.fillStyle = '#fff'; anRR(ctx, P, 800, W - 2 * P, 190, 24); ctx.fill();
+  anCartao(ctx, P, 800, W - 2 * P, 190);
   anTexto(ctx, 'PAGAMENTOS EM DIA', P + 40, 860, { size: 26, peso: 700, cor: cinza });
   if (adPct === null) {
     anTexto(ctx, 'Prazo de pagamento ainda em andamento', P + 40, 935, { size: 34, cor: cinza, maxW: W - 2 * P - 80 });
@@ -899,7 +937,7 @@ function renderResumoCompartilhar() {
   }
 
   // maiores gastos do mês (só categorias)
-  ctx.fillStyle = '#fff'; anRR(ctx, P, 1020, W - 2 * P, 220, 24); ctx.fill();
+  anCartao(ctx, P, 1020, W - 2 * P, 220);
   anTexto(ctx, 'COMO O DINHEIRO FOI UTILIZADO ', P + 40, 1080, { size: 26, peso: 700, cor: cinza });
   if (!top.length) {
     anTexto(ctx, 'Sem gastos lançados neste mês', P + 40, 1160, { size: 32, cor: cinza });

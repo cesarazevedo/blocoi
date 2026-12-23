@@ -146,18 +146,14 @@ function tarefasCanvas(dados = tarefasAtuais) {
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#f0f4f8'; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createLinearGradient(0, 0, W, 240);
-  g.addColorStop(0, '#667eea'); g.addColorStop(1, '#764ba2');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 240);
+  anFundo(ctx, W, H, 240);
   anTexto(ctx, 'CONTROLE CONDOMINIAL', P, 80, { size: 26, peso: 700, cor: 'rgba(255,255,255,.8)' });
   anTexto(ctx, 'Painel de Demandas', P, 156, { size: 56, peso: 700, cor: '#fff', maxW: W - 2 * P });
   anTexto(ctx, 'o que está sendo feito no Bloco I', P, 206, { size: 26, cor: 'rgba(255,255,255,.85)' });
 
   let y = topo - 30;
   blocos.forEach(b => {
-    ctx.fillStyle = '#fff'; anRR(ctx, 30, y, W - 60, b.h, 20); ctx.fill();
-    ctx.fillStyle = corCol[b.info.classe]; anRR(ctx, 30, y, W - 60, 8, 4); ctx.fill();
+    anCartao(ctx, 30, y, W - 60, b.h, 28, corCol[b.info.classe]);
     anTexto(ctx, `${b.info.icone} ${b.nome}`, P, y + 56, { size: 34, peso: 700, maxW: W - 2 * P - 120 });
     anTexto(ctx, String(b.total), W - P, y + 56, { size: 30, peso: 700, cor: '#4a5568', alinh: 'right' });
     let cy = y + cabH + 4;

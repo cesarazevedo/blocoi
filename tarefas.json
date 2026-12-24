@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T13:40:02Z",
+ "atualizado": "2026-12-24T01:44:39Z",
  "quadro": "https://trello.com/b/89pMYl6c/tarefas-do-bloco-i",
  "listas": [
   {
@@ -67,6 +67,15 @@
      "etiquetas": [],
      "mudou": "2026-12-17T06:15:44.910Z",
      "link": "https://trello.com/c/K32HpaJ5"
+    },
+    {
+     "titulo": "Substituição das mangueiras contra incêndio",
+     "descricao": "",
+     "prazo": null,
+     "concluido": false,
+     "etiquetas": [],
+     "mudou": "2026-12-23T22:37:04.715Z",
+     "link": "https://trello.com/c/HUOG3BC9"
     }
    ]
   },

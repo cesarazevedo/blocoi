@@ -194,7 +194,7 @@ function renderDashboard() {
 
   set('kpi-caixa', moeda(saldoCaixa));
   const subSaldo = saldoAnterior !== 0
-    ? `Jan a ${MESES[mesSel]}/${anoSel} · Inclui saldo de ${anoSel - 1} · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`
+    ? `Jan a ${MESES[mesSel]}/${anoSel} · Inclui saldo dos anos anteriores · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`
     : `Jan a ${MESES[mesSel]}/${anoSel} · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`;
   set('kpi-caixa-sub', subSaldo);
   set('kpi-caixa-rec',  moeda(recAcum));
@@ -1670,18 +1670,23 @@ function renderTudo() {
 }
 
 // ── Saldo anterior (ano precedente completo) ──────────────────
+// Soma o resultado (receitas - despesas) de TODOS os anos anteriores que têm aba
+// "Receitas AAAA". Como cada ano já carrega o saldo dos anteriores, o caixa acumula.
 async function calcularSaldoAnterior(ano) {
   try {
-    const anoAnt = ano - 1;
-    const opts = [...document.getElementById('sel-ano').options];
-    if (!opts.some(o => parseInt(o.value) === anoAnt)) { saldoAnterior = 0; return; }
-    const rowsR = await fetchSheet(`Receitas ${anoAnt}`);
-    const recAnterior = parseReceitas(rowsR);
-    const recTotal = recAnterior.reduce((s, r) => s + r.valores.reduce((a, b) => a + b, 0), 0);
-    const despTotal = dadosDespesas
-      .filter(d => d.dataParts && parseInt(d.dataParts[2]) === anoAnt)
-      .reduce((s, d) => s + d.valor, 0);
-    saldoAnterior = recTotal - despTotal;
+    const anosAnt = [...document.getElementById('sel-ano').options]
+      .map(o => parseInt(o.value))
+      .filter(y => y < ano)
+      .sort((a, b) => a - b);
+    const resultados = await Promise.all(anosAnt.map(async y => {
+      const recAnterior = parseReceitas(await fetchSheet(`Receitas ${y}`));
+      const recTotal = recAnterior.reduce((s, r) => s + r.valores.reduce((a, b) => a + b, 0), 0);
+      const despTotal = dadosDespesas
+        .filter(d => d.dataParts && parseInt(d.dataParts[2]) === y)
+        .reduce((s, d) => s + d.valor, 0);
+      return recTotal - despTotal;
+    }));
+    saldoAnterior = resultados.reduce((s, v) => s + v, 0);
   } catch(e) {
     saldoAnterior = 0;
   }

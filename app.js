@@ -194,8 +194,8 @@ function renderDashboard() {
 
   set('kpi-caixa', moeda(saldoCaixa));
   const subSaldo = saldoAnterior !== 0
-    ? `Jan a ${MESES[mesSel]}/${anoSel} · Inclui saldo dos anos anteriores · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`
-    : `Jan a ${MESES[mesSel]}/${anoSel} · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`;
+    ? `Acumulado até ${MESES[mesSel]}/${anoSel} · Inclui saldo dos anos anteriores · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`
+    : `Acumulado até ${MESES[mesSel]}/${anoSel} · ${saldoCaixa >= 0 ? '✓ positivo' : '⚠ negativo'}`;
   set('kpi-caixa-sub', subSaldo);
   set('kpi-caixa-rec',  moeda(recAcum));
   set('kpi-caixa-desp', moeda(despAcum));
